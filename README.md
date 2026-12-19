@@ -1,39 +1,34 @@
-# X100 Portfolio
+# 3D 小房间个人网站
 
-X100 作品集 — 像素艺术、视频与图片创作的独立作品门户。
+一个「走进去逛」的 3D 个人网站，基于 [Debra2559/3d-room-website](https://github.com/Debra2559/3d-room-website) 模板。
 
-这里展示 X100 的 8 个像素世界（像素旷野、霓虹之城、热带像素岛、极寒废土、沙丘古城、像素住民、像素田园、小小冒险家），点击任意作品即可跳转到主站 [x100.art](https://x100.art) 查看完整系列。
+首页是等距视角的卡通房间，房间里每件东西对应网站的一个板块（关于我、经历、作品集、产品、文章、爱好、去过的地方、联系方式等），悬停物件会抬起、点击后镜头飞过去打开对应板块。支持日夜切换、手机适配、AI 分身聊天，3D 加载失败时自动退回 2D 卡片版。
 
-## 技术栈
+## 部署
 
-- 框架：[Next.js](https://nextjs.org/)（App Router + TypeScript）
-- 样式：[Tailwind CSS](https://tailwindcss.com/)
-- 字体：[Vercel Geist Font](https://vercel.com/font)
-- 部署：Netlify（连接 GitHub 自动构建）
+纯静态网站，无需构建步骤。可直接部署到 Netlify / Vercel / GitHub Pages：
 
-> 本项目基于 [Nextfolio](https://github.com/1msirius/Nextfolio) 模板（MIT 协议）改造。
+- **Netlify**：连接本仓库，`netlify.toml` 已配置为静态托管（publish 目录为根目录）
+- **Vercel**：直接导入本仓库，`vercel.json` 已配置 AI 分身函数
+- **GitHub Pages**：Settings → Pages → 选 `main` 分支根目录
 
-## 功能
+## 目录结构
 
-- **作品展示**：`/projects` 作品列表，含分类标签，跳转 X100 完整系列。
-- **图片画廊**：`/photos` 8 个像素世界封面图网格。
-- **创作文章**：`/blog` 基于 MDX 的创作说明文章。
-- **明暗主题**：自动切换，跟随系统。
-- **SEO**：sitemap、robots.txt、Open Graph、JSON-LD 结构化数据。
-
-## 本地开发
-
-```bash
-npm install
-npm run dev
+```
+.
+├── index.html        # 网站模板（单文件，内置演示内容）
+├── vendor/           # three.js 引擎（r147）
+├── api/              # 可选：真 AI 分身后端
+├── knowledge/        # AI 分身知识库
+├── media/            # 照片/视频
+├── netlify.toml      # Netlify 部署配置
+└── vercel.json       # Vercel 部署配置
 ```
 
-访问 http://localhost:3000。
+## 自定义
 
-## 配置
+网站内容在 `index.html` 的 `<script id="site-content">` 里的 `window.SITE = {...}` 中。可以用 `build_site.py` 工具（在原仓库的 `assets/tools/` 下）配合 `site.json` 一键生成。
 
-站点信息集中在 `app/config.ts`（站名、域名、简介、社交链接），作品列表在 `app/projects/project-data.tsx`，图片画廊在 `app/photos/page.tsx`，文章在 `content/` 目录（MDX 格式）。
+## 许可
 
-## License
-
-MIT
+本项目模板遵循原仓库 [Debra2559/3d-room-website](https://github.com/Debra2559/3d-room-website) 的许可；three.js r147 为 MIT 许可。
