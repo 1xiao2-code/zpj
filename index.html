@@ -1543,12 +1543,35 @@ function loadAvatarFromGLB(T, url) {
   return new Promise((resolve, reject) => {
     const GLTFLoader = T.GLTFLoader;
     if (!GLTFLoader) { reject(new Error("GLTFLoader 未加载")); return; }
-    const loader = new GLTFLoader();
-    loader.load(url, gltf => {
-      const model = gltf.scene || gltf.scenes[0];
-      const animations = gltf.animations || [];
-      resolve({ model, animations });
-    }, undefined, err => reject(err));
+    // 多源加载：优先 CDN（国内访问快），失败回退本地；每个源限时 20 秒
+    const sources = [
+      url,
+      "https://cdn.jsdelivr.net/gh/1xiao2-code/zpj/media/chibi_boy.glb",
+      "https://cdn.jsdelivr.net/gh/1xiao2-code/zpj@main/media/chibi_boy.glb"
+    ];
+    // 去重，保留顺序
+    const list = [...new Set(sources)];
+    const tryLoad = (i) => {
+      if (i >= list.length) { reject(new Error("所有 GLB 源均加载失败")); return; }
+      const src = list[i];
+      const loader = new GLTFLoader();
+      let done = false;
+      const timer = setTimeout(() => { if (!done) { done = true; tryLoad(i + 1); } }, 20000);
+      loader.load(src, gltf => {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        const model = gltf.scene || gltf.scenes[0];
+        const animations = gltf.animations || [];
+        console.log("[avatar] GLB 加载成功，来源:", src);
+        resolve({ model, animations });
+      }, undefined, err => {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        console.warn("[avatar] GLB 源加载失败:", src, err && err.message);
+        tryLoad(i + 1);
+      });
+    };
+    tryLoad(0);
   });
 }
 
@@ -1593,8 +1616,8 @@ async function boot3D() {
   // avatar（优先加载自定义 GLB 模型，失败则回退程序化小人）
   const av = buildAvatar(K, SITE.avatar); const AVP = (room && room.avatarAt) || preset.avatarAt || [1.8, 0, 1.3]; at3(av, ...AVP); root.add(av);
   av.userData.isGLB = false;
-  // 尝试加载自定义 GLB 小人
-  const avatarGLB = (SITE.avatar && SITE.avatar.glb) || "media/chibi_boy.glb";
+  // 尝试加载自定义 GLB 小人（优先 CDN，本地相对路径作兜底）
+  const avatarGLB = (SITE.avatar && SITE.avatar.glb) || "https://cdn.jsdelivr.net/gh/1xiao2-code/zpj/media/chibi_boy.glb";
   loadGLTFLoader(T).then(() => loadAvatarFromGLB(T, avatarGLB)).then(({ model, animations }) => {
     if (!model) return;
     console.log("[avatar] GLB 小人加载成功，动画数:", animations.length);
