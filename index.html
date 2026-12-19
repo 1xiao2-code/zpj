@@ -539,7 +539,7 @@ window.SITE = {
     "primary": { "text": "看看我的作品 →", "go": "works" },
     "secondary": { "text": "先认识我", "go": "about" }
   },
-  "avatar": { "skin": "#F6DDD2", "hair": "#2A2238", "top": "#F9C6CC", "bottom": "#2B3563", "style": "pants", "accessory": "glasses", "glb": "media/chibi_boy.glb",
+  "avatar": { "skin": "#F6DDD2", "hair": "#2A2238", "top": "#F9C6CC", "bottom": "#2B3563", "style": "pants", "accessory": "glasses", "glb": "https://cdn.jsdelivr.net/gh/1xiao2-code/zpj/media/chibi_boy.glb",
     "lines": ["欢迎光临～", "点点桌上的东西试试！", "右下角可以和我的 AI 分身聊天哦"] },
   "modules": [
     { "id": "about", "type": "about", "label": "关于", "en": "about", "style": "profile",
@@ -1547,7 +1547,8 @@ function loadAvatarFromGLB(T, url) {
     const sources = [
       url,
       "https://cdn.jsdelivr.net/gh/1xiao2-code/zpj/media/chibi_boy.glb",
-      "https://cdn.jsdelivr.net/gh/1xiao2-code/zpj@main/media/chibi_boy.glb"
+      "https://cdn.jsdelivr.net/gh/1xiao2-code/zpj@main/media/chibi_boy.glb",
+      "media/chibi_boy.glb"
     ];
     // 去重，保留顺序
     const list = [...new Set(sources)];
