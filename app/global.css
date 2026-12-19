@@ -2,8 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+/* X100 像素字体 */
+@font-face {
+  font-family: "Pixel";
+  src: url("/fonts/BoutiqueBitmap9x9.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pixel";
+  src: url("/fonts/BoutiqueBitmap9x9-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* X100 设计令牌 */
+:root {
+  --x100-cyan: #7df9ff;
+  --x100-magenta: #ff6ad5;
+  --x100-amber: #ffcf6b;
+  --x100-bg: #05060a;
+}
+
 ::selection {
-  background-color: #47a3f3;
+  background-color: var(--x100-magenta);
   color: #fefefe;
 }
 
