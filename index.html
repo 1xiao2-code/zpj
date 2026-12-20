@@ -577,23 +577,6 @@ window.SITE = {
           { "kind": "image", "src": "", "type": "摄影 · 像素", "bg": "#FFE3CF", "t": "小小世界", "d": "微缩视角的像素乐园。", "tags": ["微距", "创意"] }
         ]
       } },
-    { "id": "products", "type": "products", "label": "企划", "en": "projects", "style": "carousel",
-      "title": "我在做的企划", "subtitle": "Things I shoot.",
-      "data": {
-        "items": [
-          { "t": "X100 像素世界", "type": "摄影系列", "desc": "用像素视角重看世界，8 个主题的摄影系列。", "url": "", "bg": "#E2434F", "fg": "#FFFDF9", "ic": "spark" },
-          { "t": "铜梁龙舞", "type": "短片企划", "desc": "巴渝非遗 × 反乌托邦叙事的短片创作。", "url": "", "bg": "#1C2342", "fg": "#D6F04F", "ic": "wand" },
-          { "t": "巴渝非遗视觉", "type": "视觉创作", "desc": "海报、LOGO、PS 合成与分镜剧本。", "url": "", "bg": "#D6F04F", "fg": "#1C2342", "ic": "pen" }
-        ]
-      } },
-    { "id": "articles", "type": "articles", "label": "手记", "en": "writing", "style": "list",
-      "title": "写下来的东西", "subtitle": "Notes & essays.",
-      "data": {
-        "items": [
-          { "title": "像素世界：为什么我想用像素记录摄影", "summary": "从一次拍摄说起：像素不只是复古，也是一种观察世界的滤镜。", "date": "2026-12", "readTime": "3 分钟", "tags": ["摄影", "像素"],
-            "content": ["这是一篇创作手记。正文每一项是一段，支持 **加粗**、`## 小标题`、`1.` 和 `-` 列表。", "## 一、从像素说起", "像素让我重新看待被镜头框住的每一个细节。", "## 二、系列的方向", "- 风光与人文并重\n- 每一张都保留一点赛博感"] }
-        ]
-      } },
     { "id": "hobbies", "type": "hobbies", "label": "爱好", "en": "hobbies", "style": "bento",
       "title": "镜头之外", "subtitle": "Off the clock.", "lede": "除了拍照，我还喜欢这些。每张卡片都能玩一下 ↓",
       "data": {
@@ -601,22 +584,8 @@ window.SITE = {
           { "t": "视频剪辑", "en": "video editing", "d": "把拍到的素材剪成一支支短片。", "c": "#1C2342", "dark": true, "wide": true, "i": "music", "widget": "piano" },
           { "t": "像素创作", "en": "pixel art", "d": "抽一张创作灵感，画一张小画。", "c": "#EEF8C9", "i": "wand", "widget": "gacha" },
           { "t": "游戏", "en": "gaming", "d": "无畏契约，和朋友们开黑。", "c": "#DDEFE4", "i": "mountain", "widget": "hike" },
-          { "t": "旅行", "en": "travel", "d": "去过的城市，都盖了一个章。", "c": "#E2E9F6", "i": "pin", "widget": "stamps", "go": "travel" },
-          { "t": "写作", "en": "writing", "d": "把想法写下来。", "c": "#F4EEE6", "i": "pen", "widget": "typewriter", "go": "articles" },
           { "t": "探索新鲜事儿", "en": "curious", "d": "新地方、新玩法，都想试试。", "c": "#E9DDF5", "i": "spark", "wide": true, "widget": "radar",
             "points": [["新视角", "每周至少拍一组新照片"], ["新地方", "周末喜欢去没去过的街巷"], ["新玩法", "最近在学达芬奇调色"], ["新工具", "能自动化的事情就写个小脚本"]] }
-        ]
-      } },
-    { "id": "travel", "type": "travel", "label": "足迹", "en": "travels", "style": "map",
-      "title": "走过的地方", "subtitle": "Places I've been.",
-      "data": {
-        "home": "重庆",
-        "cities": [
-          { "name": "重庆", "lat": 29.56, "lng": 106.55, "note": "大本营。" },
-          { "name": "铜梁", "lat": 29.84, "lng": 106.06, "note": "龙舞之乡，正在拍非遗题材。" },
-          { "name": "成都", "lat": 30.57, "lng": 104.07, "note": "吃得最开心的一次旅行。" },
-          { "name": "大理", "lat": 25.59, "lng": 100.23, "note": "风很大，云很低。" },
-          { "name": "厦门", "lat": 24.48, "lng": 118.09, "memory": { "title": "海边的早餐", "date": "某年 · 夏", "story": "这是一段示例回忆：写一件在这座城市发生的小事，一两句就好。" } }
         ]
       } },
     { "id": "contact", "type": "contact", "label": "联系", "en": "say hi", "style": "letter",
@@ -1318,41 +1287,79 @@ function at3(o, x, y, z) { o.position.set(x, y, z); return o; }
 
 /* ---------- 场景预设：每个场景 = 配色 + 物件；每个物件是一个“槽位”，可以挂一个模块 ---------- */
 const SCENES = {
-  studio: { name: "工作台", loading: "正在收拾桌面…", P: { floor: "#E8D6BF", floor2: "#DCC6AA", wall: "#ECE7F1", wall2: "#E2DCEB", trim: "#FFFDF9", island: "#F2E3C6", island2: "#D9C7A6", rug: "#F9C6CC", rug2: "#FFFDF9", lights: true },
+  studio: { name: "电竞房", loading: "正在点亮 RGB…", P: { floor: "#1A1626", floor2: "#241D36", wall: "#17131F", wall2: "#241A38", trim: "#2A2140", island: "#1F1830", island2: "#160F26", rug: "#0A0A12", rug2: "#1E1636", lights: true, wallStripes: "#3A2C5C" },
     build(K, S, slot) { const { at, grp } = K; const DY = 2.42;
-      // desk + chair
-      S.add(at(K.rbox(6.6, .22, 2.4, "#F4EEE6", .06), -.6, 2.3, -4.75)); [[-3.7, -5.75], [2.5, -5.75], [-3.7, -3.75], [2.5, -3.75]].forEach(([x, z]) => S.add(at(K.cyl(.07, .07, 2.2, "#C9B49A", 8), x, 1.1, z)));
-      const ch = K.chair("#AFC3E6"); ch.rotation.y = Math.PI; at(ch, -.8, 0, -2.6); S.add(ch);
-      // laptop → works
-      const scr = K.tex(320, 200, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#1C2342"); g.addColorStop(1, "#5B3A6E"); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = "#D6F04F"; x.fillRect(24, 30, 120, 14); x.fillStyle = "#F9C6CC"; x.fillRect(24, 58, 200, 10); x.fillRect(24, 78, 160, 10); x.fillStyle = "#E2434F"; x.fillRect(24, 130, 90, 34); });
-      const lid = grp(K.rbox(1.6, 1.05, .06, "#C8CCD8", .03), at(K.plane(1.45, .9, scr, true), 0, 0, .035)); at(lid, 0, .55, -.48); lid.rotation.x = -.18;
-      const laptop = grp(K.rbox(1.6, .07, 1.05, "#C8CCD8", .03), lid); at(laptop, -1.9, DY + .04, -4.9); laptop.rotation.y = .28; S.add(laptop); slot("laptop", laptop, ["works", "products"]);
-      // notebook → articles
-      const nb = grp(at(K.rbox(1.0, .08, 1.3, "#E2434F", .02), 0, .04, 0), at(K.rbox(.95, .06, 1.25, "#FFFDF9", .02), .02, .11, 0), at(K.cyl(.025, .025, 1.1, "#1C2342", 6), .3, .17, 0)); nb.children[2].rotation.x = Math.PI / 2; at(nb, -3.5, DY, -4.4); nb.rotation.y = .2; S.add(nb); slot("notebook", nb, ["articles"]);
-      // books → journey
-      const bk = grp(K.books(9, ["#E2434F", "#1C2342", "#D6F04F", "#AFC3E6", "#F9C6CC", "#F4EEE6"], 1.0), at(K.rbox(.9, .16, .7, "#AFC3E6", .02), .1, .08, .8)); at(bk, 1.6, DY, -5.3); S.add(bk); slot("books", bk, ["journey", "articles"]);
-      // phone + mug → contact
-      const ph = grp(at(K.rbox(.5, .06, .95, "#1C2342", .05), 0, .03, 0), at(K.mug("#D6F04F"), .7, 0, -.2)); at(ph, .2, DY, -4.0); ph.rotation.y = -.3; S.add(ph); slot("phone", ph, ["contact", "chat"]);
-      // cork board → about
-      const cork = K.board(4.0, 2.4, "#C9A57E", (x, w, h) => { x.fillStyle = "#D9B48A"; x.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(120,80,40,${.08 + (i % 4) * .03})`; x.fillRect((i * 97) % w, (i * 53) % h, 3, 3); }
-        const pol = (px, py, r, c) => { x.save(); x.translate(px, py); x.rotate(r); x.fillStyle = "#fff"; x.fillRect(-70, -80, 140, 160); x.fillStyle = c; x.fillRect(-58, -68, 116, 110); x.restore(); };
-        pol(140, 190, -.12, "#AFC3E6"); pol(330, 170, .08, "#F9C6CC"); x.fillStyle = "#D6F04F"; x.save(); x.translate(500, 150); x.rotate(-.05); x.fillRect(-70, -60, 140, 120); K.text(x, "hello!", 0, 0, 44, "#1C2342"); x.restore();
-        x.fillStyle = "#FFF4A8"; x.save(); x.translate(470, 300); x.rotate(.06); x.fillRect(-60, -50, 120, 100); K.text(x, "ship it", 0, 0, 36, "#E2434F"); x.restore(); [[140, 115], [330, 95], [500, 95]].forEach(([a, b]) => { x.fillStyle = "#E2434F"; x.beginPath(); x.arc(a, b, 9, 0, 7); x.fill(); }); });
-      at(cork, -.6, 5.5, -5.92); S.add(cork); slot("cork", cork, ["about"]);
-      // piano → hobbies
-      const keys = K.tex(512, 64, (x, w, h) => { x.fillStyle = "#FFFDF9"; x.fillRect(0, 0, w, h); x.fillStyle = "#1C2342"; for (let i = 0; i < 22; i++) { x.fillRect(i * w / 22, 0, 1.5, h); if ([0, 1, 3, 4, 5].includes(i % 7)) x.fillRect(i * w / 22 + w / 22 * .65, 0, w / 22 * .7, h * .6); } });
-      const kp = K.plane(2.7, .55, keys); kp.rotation.set(-Math.PI / 2, 0, Math.PI / 2); kp.position.set(.78, 1.62, 0);
-      const piano = grp(at(K.rbox(1.1, 2.7, 3.0, "#1C2342", .06), 0, 1.35, 0), at(K.rbox(.75, .14, 2.9, "#1C2342", .03), .55, 1.52, 0), kp, at(K.rbox(1.25, .1, 3.1, "#2B3563", .03), 0, 2.75, 0), at(K.cyl(.12, .14, .6, "#E2434F", 12), 0, 3.1, -.9));
-      at(piano, -5.4, 0, -1.6); S.add(piano); const bench = K.rbox(.8, .16, 1.6, "#2B3563", .05); at(bench, -3.9, 1.0, -1.6); S.add(bench, at(K.box(.7, 1.0, .1, "#2B3563"), -3.9, .5, -2.2), at(K.box(.7, 1.0, .1, "#2B3563"), -3.9, .5, -1.0)); slot("piano", piano, ["hobbies"]);
-      // map board → travel
-      const mp = K.board(2.8, 1.9, "#FFFDF9", (x, w, h) => { x.fillStyle = "#1C2342"; x.fillRect(0, 0, w, h); x.fillStyle = "#AFC3E6"; for (let i = 0; i < 26; i++) for (let j = 0; j < 18; j++) if (Math.sin(i * .5) + Math.cos(j * .6 + i * .2) > .3) { x.beginPath(); x.arc(14 + i * 17, 14 + j * 16.5, 3, 0, 7); x.fill(); } x.strokeStyle = "#D6F04F"; x.setLineDash([8, 8]); x.lineWidth = 3; x.beginPath(); x.moveTo(320, 110); x.quadraticCurveTo(200, 60, 120, 180); x.moveTo(320, 110); x.quadraticCurveTo(380, 220, 260, 260); x.stroke(); [[320, 110], [120, 180], [260, 260]].forEach(([a, b]) => { x.fillStyle = "#E2434F"; x.beginPath(); x.arc(a, b, 10, 0, 7); x.fill(); }); }, "x");
-      at(mp, -5.92, 5.0, 2.6); S.add(mp); slot("map", mp, ["travel"]);
-      // display cabinet → products
-      const cab = grp(at(K.rbox(1.7, 2.1, 1.3, "#F4EEE6", .06), 0, 1.05, 0), at(K.cyl(.22, .15, .5, "#D6F04F", 16), -.4, 2.35, 0), at(K.rbox(.5, .5, .5, "#E2434F", .05), .35, 2.35, .1), at(K.sph(.17, "#AFC3E6"), .35, 2.78, .1));
-      at(cab, 5.0, 0, -5.1); S.add(cab); slot("cabinet", cab, ["products", "works"]);
-      // decor
-      const lp = K.lamp("#D6F04F"); at(lp, 3.6, 0, -5.4); S.add(lp); S.lampBulbs.push(lp.userData.bulb); S.lampAt.push([3.6, 3.4, -5.4]);
-      S.add(at(K.plant("#E9C9A8", "#7E9A76", 1.6), 5.2, 0, -2.4), at(K.plant("#AFC3E6", "#97B08D", .8), -3.0, DY, -5.5));
+      const RGB = ["#FF2D78", "#00E5FF", "#8C5CFF", "#39FF88"];
+      // 发光材质工具：做一个自发光条（MeshBasicMaterial，不受光照影响，天然发亮）
+      const glow = (w, h, d, c) => { const m = new K.T.MeshBasicMaterial({ color: c }); const o = new K.T.Mesh(new K.T.BoxGeometry(w, h, d), m); return o; };
+      // RGB 灯条：沿墙一圈
+      const strip = (x, y, z, len, axis) => { const s = glow(len, .06, .06, "#00E5FF"); if (axis === "z") s.rotation.y = 0; else s.rotation.y = Math.PI / 2; at(s, x, y, z); S.add(s); };
+      strip(0, 5.8, -5.9, 11.6, "x");  // 后墙灯带
+      strip(-5.9, 5.8, 0, 11.6, "z");  // 左墙灯带
+      // 地面霓虹地脚线
+      const baseGlow = (x, z, w) => { const g = glow(w, .04, .04, "#8C5CFF"); at(g, x, .06, z); S.add(g); };
+      baseGlow(0, -5.9, 11.6); baseGlow(-5.9, 0, 11.6);
+      // ==== 电竞桌 + 曲面显示器 ====
+      S.add(at(K.rbox(5.6, .18, 2.2, "#0D0B14", .04), -.4, 2.32, -4.8));  // 桌面
+      S.add(at(K.rbox(.4, .2, .4, "#0D0B14", .03), -2.6, 1.05, -4.9), at(K.rbox(.4, .2, .4, "#0D0B14", .03), 1.8, 1.05, -4.9));  // 桌腿
+      // 曲面显示器（大屏）→ works
+      const monScr = K.tex(512, 288, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0A0E24"); g.addColorStop(1, "#2A1040"); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = "#00E5FF"; x.lineWidth = 6; x.strokeRect(8, 8, w - 16, h - 16); x.fillStyle = "#00E5FF"; x.fillRect(24, 24, 180, 16); x.fillStyle = "#FF2D78"; x.fillRect(24, 56, 260, 12); x.fillRect(24, 80, 200, 12); x.fillStyle = "#8C5CFF"; x.fillRect(24, 140, 320, 60); x.fillStyle = "#39FF88"; x.fillRect(24, 220, 120, 14); x.fillStyle = "#fff"; x.font = "bold 40px monospace"; x.fillText(">", w - 60, h - 40); });
+      const mon = grp(at(K.rbox(4.4, 2.5, .18, "#0A0A12", .04), 0, 0, 0), at(K.plane(4.2, 2.35, monScr, true), 0, 0, .1));
+      const monStand = grp(at(K.rbox(.3, .06, .5, "#0A0A12", .02), 0, 0, 0), at(K.rbox(.7, .06, .5, "#0A0A12", .02), 0, 0, 0), at(K.cyl(.05, .05, 1.0, "#0A0A12", 8), 0, .5, 0));
+      at(monStand, -.4, DY, -4.8); monStand.rotation.y = 0; S.add(monStand);
+      at(mon, -.4, DY + 1.55, -4.8); S.add(mon); slot("monitor", mon, ["works"]);
+      // ==== 电竞椅 ==== → about（坐的位置对应"我"）
+      const gc = (c) => { const m = new K.T.MeshBasicMaterial({ color: c }); return m; };
+      const seat = K.rbox(1.1, .18, 1.1, "#0A0A12", .1); at(seat, 0, 1.25, 0);
+      const backr = K.rbox(1.1, 1.5, .2, "#0A0A12", .12); at(backr, 0, 2.0, -.5); backr.rotation.x = -.18;
+      const rgbSeat = glow(1.1, .06, .06, "#FF2D78"); at(rgbSeat, 0, 1.1, 0);
+      const rgbBack = glow(1.1, .06, .06, "#00E5FF"); at(rgbBack, 0, 2.75, -.52); rgbBack.rotation.x = -.18;
+      const gChair = grp(seat, backr, rgbSeat, rgbBack);
+      [[-.45, -.4], [.45, -.4], [-.45, .4], [.45, .4]].forEach(([x, z]) => gChair.add(at(K.cyl(.05, .05, 1.1, "#0A0A12", 8), x, .55, z)));
+      gChair.add(at(K.cyl(.06, .06, .7, "#0A0A12", 8), 0, .35, 0));  // 中心柱
+      gChair.add(at(grp(at(K.rbox(1.3, .08, .08, "#0A0A12", .02), 0, 0, 0), at(K.rbox(.08, .08, 1.3, "#0A0A12", .02), 0, 0, 0)), 0, .06, 0));  // 五星脚
+      gChair.rotation.y = Math.PI; at(gChair, 1.6, 0, -2.9); S.add(gChair); slot("chair", gChair, ["about"]);
+      // ==== 主机箱（侧透 + 水冷 RGB）=== → about
+      const pcCase = grp(at(K.rbox(.9, 2.2, 2.0, "#0A0A12", .05), 0, 1.1, 0), at(K.rbox(.02, 1.8, 1.6, "#1A1430", .01), .46, 1.15, 0));
+      const cpuGlow = glow(.4, 1.2, .4, "#8C5CFF"); at(cpuGlow, -.1, 1.15, .2);
+      const cpuGlow2 = glow(.3, .3, .3, "#00E5FF"); at(cpuGlow2, -.2, 1.6, -.3);
+      pcCase.add(cpuGlow, cpuGlow2);
+      const fan = (x, y) => { const f = K.tor(.18, .04, "#2A2140"); at(f, x, y, .2); f.rotation.x = Math.PI / 2; pcCase.add(f); const c = glow(.12, .12, .02, "#FF2D78"); at(c, x, y, .21); pcCase.add(c); };
+      fan(-.2, 1.9); fan(-.2, .4);
+      at(pcCase, 5.0, 0, -4.3); S.add(pcCase); slot("pc", pcCase, ["about"]);
+      // ==== 奖杯展示柜 ==== → journey
+      const trophy = (c) => grp(at(K.cyl(.1, .14, .3, "#FFD84D", 12), 0, .18, 0), at(K.sph(.12, c, 10), 0, .4, 0), at(K.rbox(.3, .08, .3, "#2A2140", .03), 0, .05, 0));
+      const cabinet = grp(at(K.rbox(2.0, 2.4, 1.0, "#0D0B14", .05), 0, 1.2, 0));
+      [[-0.6, 1.5, "#FF2D78"], [0, 1.6, "#00E5FF"], [.6, 1.5, "#8C5CFF"]].forEach(([x, y, c]) => cabinet.add(at(trophy(c), x, y, .3)));
+      cabinet.add(glow(1.8, .05, .05, "#39FF88"));
+      const cabGlow = glow(1.8, .05, .05, "#39FF88"); at(cabGlow, 0, .2, .51);
+      at(cabinet, 4.9, 0, -2.0); S.add(cabinet); slot("trophy", cabinet, ["journey"]);
+      // ==== 街机 ==== → hobbies
+      const arcScr = K.tex(160, 140, (x, w, h) => { x.fillStyle = "#0A0E24"; x.fillRect(0, 0, w, h); x.fillStyle = "#39FF88"; for (let i = 0; i < 5; i++) x.fillRect(20 + i * 26, 30 + (i % 2) * 20, 14, 14); x.fillStyle = "#FF2D78"; x.fillRect(70, 100, 20, 14); });
+      const arcBody = K.rbox(1.3, 3.4, 1.1, "#0D0B14", .06);
+      const arcTop = K.rbox(1.15, .5, .6, "#1A1430", .05);
+      const arcScreen = K.plane(1.0, .9, arcScr, true);
+      const arcGlow = glow(.9, .08, .08, "#00E5FF");
+      const arcBtn = K.rbox(1.1, .35, .08, "#FF2D78", .03);
+      const arcade = grp(at(arcBody, 0, 1.7, 0), at(arcTop, 0, 1.6, .5), at(arcScreen, 0, 2.4, .6), at(arcGlow, 0, 1.9, .56), at(arcBtn, 0, 3.3, .58));
+      arcScreen.rotation.x = -.15;
+      at(arcade, -4.6, 0, -2.0); S.add(arcade); slot("arcade", arcade, ["hobbies"]);
+      // ==== 耳机架 ==== → contact
+      const headset = grp(at(K.rbox(.7, .16, .2, "#0A0A12", .06), 0, 1.3, 0), at(K.rbox(.16, .7, .2, "#0A0A12", .06), -.42, 1.6, 0), at(K.rbox(.16, .7, .2, "#0A0A12", .06), .42, 1.6, 0));
+      headset.add(at(glow(.7, .04, .04, "#8C5CFF"), 0, 1.4, .12));
+      at(headset, 4.2, DY, -4.8); S.add(headset); slot("headset", headset, ["contact"]);
+      // ==== 霓虹灯牌 ==== → about（品牌）
+      const neon = grp(at(K.rbox(3.0, 1.2, .14, "#0A0A12", .05), 0, 0, 0), at(K.neon("GAME ON", "#FF2D78", 2.6, .85), 0, 0, .08));
+      at(neon, 2.8, 5.9, -5.72); S.add(neon);
+      // ==== 桌面小物：键盘/鼠标/手柄 ====
+      const kb = K.rbox(1.6, .1, .5, "#0D0B14", .03); at(kb, -.4, DY + .14, -4.35); S.add(kb);
+      const kbGlow = glow(1.5, .02, .02, "#FF2D78"); at(kbGlow, -.4, DY + .2, -4.35); S.add(kbGlow);
+      const mouse = grp(at(K.rbox(.3, .1, .5, "#0D0B14", .08), 0, .05, 0), at(glow(.06, .02, .3, "#00E5FF"), 0, .1, .1)); at(mouse, 1.2, DY + .1, -4.3); S.add(mouse);
+      // ==== 落地 RGB 灯 ====
+      const lp = K.lamp("#8C5CFF"); at(lp, 3.4, 0, -5.3); S.add(lp); S.lampBulbs.push(lp.userData.bulb); S.lampAt.push([3.4, 3.4, -5.3]);
+      const lp2 = K.lamp("#FF2D78"); at(lp2, -3.2, 0, -5.3); S.add(lp2); S.lampBulbs.push(lp2.userData.bulb); S.lampAt.push([-3.2, 3.4, -5.3]);
+      // 后墙装饰：像素发光方块
+      [[-4.5, 2.2], [-3.2, 3.4], [3.4, 3.0], [2.0, 2.0]].forEach(([x, y], i) => { const b = glow(.5, .5, .08, RGB[i % 4]); at(b, x, y, -5.85); S.add(b); });
     } },
 
   kitchen: { name: "厨房", loading: "正在烧水、摆盘子…", P: { floor: "#F4EEE6", floor2: "#CFE0CC", floorTiles: true, wall: "#FBF3E4", wall2: "#E9D8BC", trim: "#FFFDF9", island: "#F2E3C6", island2: "#D9C7A6", rug: "#F9C6CC", rug2: "#FFFDF9", rugAt: [1.6, 1.4], window: false, lights: false },
