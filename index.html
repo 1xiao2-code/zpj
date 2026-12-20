@@ -1627,39 +1627,28 @@ async function boot3D() {
     const wrapper = new T.Group();
     model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     wrapper.add(model);
-    // 先让模型矩阵更新（含骨骼、Armature 缩放等）
+    // 让模型矩阵更新（含骨骼、Armature 缩放等）
     model.updateMatrixWorld(true);
-    // 用几何体真实顶点计算包围盒（更可靠，兼容蒙皮网格）
+    // 关键：用 geometry 本地包围盒（bind pose 顶点，未受骨骼 skinning 影响）
+    // 不要 applyMatrix4(matrixWorld)，因为 mesh 的 matrixWorld 含 Armature scale=0.01，
+    // 而 skinning 时骨骼 scale(0.01) 与 inverseBindMatrices(100) 会互相抵消，
+    // 最终渲染高度 ≈ geometry 本地顶点高度（约 1.61 米）
     const bb = new T.Box3();
     model.traverse(o => {
       if (o.isMesh && o.geometry) {
         o.geometry.computeBoundingBox();
-        if (o.geometry.boundingBox) {
-          const gb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
-          bb.union(gb);
-        }
+        if (o.geometry.boundingBox) bb.union(o.geometry.boundingBox);
       }
     });
     const size = bb.getSize(new T.Vector3());
-    // 用 max(min.x, max.y) 范围判断：蒙皮网格可能在 X/Y/Z 任一轴异常
-    console.log("[avatar] 模型包围盒 size:", size.x.toFixed(3), size.y.toFixed(3), size.z.toFixed(3));
-    // 目标高度 2.6，对齐程序化小人（buildAvatar 头顶约 2.58 米），保持一致比例
+    console.log("[avatar] 模型本地包围盒 size:", size.x.toFixed(3), size.y.toFixed(3), size.z.toFixed(3));
+    // 目标高度 2.6，对齐程序化小人（buildAvatar 头顶约 2.58 米）
     const targetH = 2.6;
     const s = size.y > 0.001 ? (targetH / size.y) : 1;
-    console.log("[avatar] 缩放系数:", s.toFixed(3), "（原始高", size.y.toFixed(3), "→ 目标", targetH, "）");
+    console.log("[avatar] 缩放系数:", s.toFixed(3), "（本地高", size.y.toFixed(3), "→ 目标", targetH, "）");
     wrapper.scale.setScalar(s);
-    // 模型底部对齐地面（Y=0）：重新计算缩放后的包围盒
-    wrapper.updateMatrixWorld(true);
-    const bb2 = new T.Box3();
-    wrapper.traverse(o => {
-      if (o.isMesh && o.geometry) {
-        o.geometry.computeBoundingBox();
-        if (o.geometry.boundingBox) {
-          bb2.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
-        }
-      }
-    });
-    wrapper.position.set(AVP[0], AVP[1] - bb2.min.y, AVP[2]);
+    // 模型底部对齐地面（Y=0）：用本地包围盒 min.y 计算偏移
+    wrapper.position.set(AVP[0], AVP[1] - bb.min.y * s, AVP[2]);
     root.add(wrapper);
     // 取消骨骼动画，让人物静止站立（避免蒙皮动画导致姿态/尺寸异常）
     let mixer = null, animAction = null;
