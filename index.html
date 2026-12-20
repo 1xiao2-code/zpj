@@ -58,17 +58,17 @@ body.dragging #gl{cursor:grabbing}
 /* ---------- top bar ---------- */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px));color:var(--ui-fg);pointer-events:none}
 .topbar>*{pointer-events:auto}
-.logo{display:flex;align-items:baseline;gap:8px;background:none;border:0;padding:0;white-space:nowrap}
+.logo{display:flex;align-items:baseline;gap:8px;background:none;border:0;padding:0;white-space:nowrap;flex-shrink:0}
 .logo b{font-family:var(--f-display);font-weight:400;font-size:28px;letter-spacing:.02em;line-height:1}
 .logo span{font-family:var(--f-hand);font-size:20px;color:var(--accent);transform:rotate(-6deg);display:inline-block}
-.nav{margin:0 auto;display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--ui-glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(28,35,66,.08);max-width:calc(100vw - 360px);overflow-x:auto;scrollbar-width:none}
+.nav{margin:0 auto;display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--ui-glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(28,35,66,.08);flex:1 1 auto;min-width:0;max-width:calc(100vw - 220px);overflow-x:auto;scrollbar-width:none;justify-content:center}
 .nav::-webkit-scrollbar{display:none}
-.nav button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;display:flex;gap:6px;align-items:baseline;white-space:nowrap;transition:background .2s,color .2s}
+.nav button{border:0;background:transparent;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;display:flex;gap:6px;align-items:baseline;white-space:nowrap;flex-shrink:0;transition:background .2s,color .2s}
 .nav button small{font-size:11px;opacity:.55;letter-spacing:.04em;text-transform:uppercase}
 .nav button:hover{background:rgba(214,240,79,.55);color:var(--ink)}
 .nav button.on{background:var(--ink);color:#fff}
 body.night .nav button.on{background:var(--lime);color:var(--ink)}
-.tools{display:flex;gap:8px;align-items:center}
+.tools{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .daynight{width:40px;height:40px;border-radius:50%;border:0;background:var(--ui-glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;font-size:18px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .daynight:hover{transform:rotate(25deg) scale(1.08)}
 
