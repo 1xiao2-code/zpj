@@ -1220,7 +1220,7 @@ function buildBase(K, P, root, state) {
   const bob = (o, amp, sp, ph) => { const y0 = o.position.y; state.anim.push(t => { o.position.y = y0 + Math.sin(t * sp + ph) * amp; }); };
   if (kind === "island") {
     root.add(at(K.cyl(10.8, 10.8, .9, P.island, 72), 0, -.85, 0), at(K.cyl(10.2, 9.6, 1.6, P.island2, 72), 0, -2.0, 0));
-    const rim = K.tor(10.8, .12, "#FFFDF9"); rim.rotation.x = Math.PI / 2; rim.position.y = -.4; root.add(rim);
+    const rim = K.tor(10.8, .12, P.trim || "#FFFDF9"); rim.rotation.x = Math.PI / 2; rim.position.y = -.4; root.add(rim);
   } else if (kind === "grass") {
     root.add(at(K.rbox(13.4, .5, 13.4, "#9CCB7A", .12), 0, -.55, 0), at(K.box(13.0, 1.6, 13.0, "#B98B62"), 0, -1.6, 0), at(K.box(12.4, 1.4, 12.4, "#9A7350"), 0, -3.0, 0), at(K.box(11.2, 1.0, 11.2, "#86624A"), 0, -4.1, 0));
     const tuft = (x, z) => { const g = grp(); for (let i = 0; i < 3; i++) { const c = K.cone(.09, .45, i % 2 ? "#7FB35E" : "#9CCB7A", 6); at(c, (i - 1) * .1, .2, (i % 2) * .08); c.rotation.z = (i - 1) * .25; g.add(c); } at(g, x, -.3, z); root.add(g); };
@@ -1287,24 +1287,35 @@ function at3(o, x, y, z) { o.position.set(x, y, z); return o; }
 
 /* ---------- 场景预设：每个场景 = 配色 + 物件；每个物件是一个“槽位”，可以挂一个模块 ---------- */
 const SCENES = {
-  studio: { name: "电竞房", loading: "正在点亮 RGB…", P: { floor: "#1A1626", floor2: "#241D36", wall: "#17131F", wall2: "#241A38", trim: "#2A2140", island: "#1F1830", island2: "#160F26", rug: "#0A0A12", rug2: "#1E1636", lights: true, wallStripes: "#3A2C5C" },
+  studio: { name: "电竞房", loading: "正在点亮 RGB…", P: { floor: "#2A2433", floor2: "#211C2A", floorStyle: "plain", wall: "#1C1A22", wall2: "#232029", trim: "#2E2A36", island: "#242029", island2: "#191621", rug: "#14121B", rug2: "#241F30", lights: false, night: true },
     build(K, S, slot) { const { at, grp } = K; const DY = 2.42;
       const RGB = ["#FF2D78", "#00E5FF", "#8C5CFF", "#39FF88"];
       // 发光材质工具：做一个自发光条（MeshBasicMaterial，不受光照影响，天然发亮）
       const glow = (w, h, d, c) => { const m = new K.T.MeshBasicMaterial({ color: c }); const o = new K.T.Mesh(new K.T.BoxGeometry(w, h, d), m); return o; };
-      // RGB 灯条：沿墙一圈
-      const strip = (x, y, z, len, axis) => { const s = glow(len, .06, .06, "#00E5FF"); if (axis === "z") s.rotation.y = 0; else s.rotation.y = Math.PI / 2; at(s, x, y, z); S.add(s); };
-      strip(0, 5.8, -5.9, 11.6, "x");  // 后墙灯带
-      strip(-5.9, 5.8, 0, 11.6, "z");  // 左墙灯带
-      // 地面霓虹地脚线
-      const baseGlow = (x, z, w) => { const g = glow(w, .04, .04, "#8C5CFF"); at(g, x, .06, z); S.add(g); };
-      baseGlow(0, -5.9, 11.6); baseGlow(-5.9, 0, 11.6);
+      // 洗墙灯槽：顶部一圈 RGB 灯带（洋红/电子青/电光蓝分段，模拟真实 RGB 灯带）
+      const wallStrip = (len, axis, colorA, colorB) => {
+        const seg = 12, g = grp();
+        for (let i = 0; i < seg; i++) {
+          const s = glow(len / seg - .04, .05, .05, i % 3 === 0 ? colorA : i % 3 === 1 ? colorB : "#8C5CFF");
+          if (axis === "x") { at(s, -len / 2 + (i + .5) * len / seg, 0, 0); } else { at(s, 0, 0, -len / 2 + (i + .5) * len / seg); }
+          g.add(s);
+        }
+        return g;
+      };
+      const backStrip = wallStrip(11.6, "x", "#FF2D78", "#00E5FF"); at(backStrip, 0, 5.9, -5.85); S.add(backStrip);
+      const leftStrip = wallStrip(11.6, "z", "#00E5FF", "#8C5CFF"); at(leftStrip, -5.85, 5.9, 0); S.add(leftStrip);
+      // 地面霓虹地脚线（踢脚线洗墙光）
+      const baseGlow = (x, z, w, axis) => { const g = grp(); const seg = 14; for (let i = 0; i < seg; i++) { const s = glow(w / seg - .03, .03, .03, i % 2 ? "#8C5CFF" : "#FF2D78"); if (axis === "x") at(s, x - w / 2 + (i + .5) * w / seg, .05, z); else at(s, x, .05, z - w / 2 + (i + .5) * w / seg); g.add(s); } S.add(g); };
+      baseGlow(0, -5.9, 11.6, "x"); baseGlow(-5.9, 0, 11.6, "z");
       // ==== 电竞桌 + 曲面显示器 ====
       S.add(at(K.rbox(5.6, .18, 2.2, "#0D0B14", .04), -.4, 2.32, -4.8));  // 桌面
       S.add(at(K.rbox(.4, .2, .4, "#0D0B14", .03), -2.6, 1.05, -4.9), at(K.rbox(.4, .2, .4, "#0D0B14", .03), 1.8, 1.05, -4.9));  // 桌腿
       // 曲面显示器（大屏）→ works
       const monScr = K.tex(512, 288, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0A0E24"); g.addColorStop(1, "#2A1040"); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = "#00E5FF"; x.lineWidth = 6; x.strokeRect(8, 8, w - 16, h - 16); x.fillStyle = "#00E5FF"; x.fillRect(24, 24, 180, 16); x.fillStyle = "#FF2D78"; x.fillRect(24, 56, 260, 12); x.fillRect(24, 80, 200, 12); x.fillStyle = "#8C5CFF"; x.fillRect(24, 140, 320, 60); x.fillStyle = "#39FF88"; x.fillRect(24, 220, 120, 14); x.fillStyle = "#fff"; x.font = "bold 40px monospace"; x.fillText(">", w - 60, h - 40); });
       const mon = grp(at(K.rbox(4.4, 2.5, .18, "#0A0A12", .04), 0, 0, 0), at(K.plane(4.2, 2.35, monScr, true), 0, 0, .1));
+      // 显示器背面 RGB 光晕（专业电竞房的氛围核心：背光投射到墙上）
+      const monGlow = K.plane(4.6, 2.6, K.tex(256, 160, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2); g.addColorStop(0, "rgba(0,229,255,.55)"); g.addColorStop(.5, "rgba(140,92,255,.25)"); g.addColorStop(1, "rgba(140,92,255,0)"); x.fillStyle = g; x.fillRect(0, 0, w, h); }), true);
+      monGlow.position.set(0, 0, -.16); mon.add(monGlow);
       const monStand = grp(at(K.rbox(.3, .06, .5, "#0A0A12", .02), 0, 0, 0), at(K.rbox(.7, .06, .5, "#0A0A12", .02), 0, 0, 0), at(K.cyl(.05, .05, 1.0, "#0A0A12", 8), 0, .5, 0));
       at(monStand, -.4, DY, -4.8); monStand.rotation.y = 0; S.add(monStand);
       at(mon, -.4, DY + 1.55, -4.8); S.add(mon); slot("monitor", mon, ["works"]);
