@@ -1626,15 +1626,39 @@ async function boot3D() {
     root.remove(av);
     const wrapper = new T.Group();
     model.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    // 计算模型包围盒，做缩放适配
-    const bb = new T.Box3().setFromObject(model);
-    const size = bb.getSize(new T.Vector3());
-    const targetH = 2.8; // 与程序化小人高度一致
-    const s = targetH / (size.y || 1);
     wrapper.add(model);
+    // 先让模型矩阵更新（含骨骼、Armature 缩放等）
+    model.updateMatrixWorld(true);
+    // 用几何体真实顶点计算包围盒（更可靠，兼容蒙皮网格）
+    const bb = new T.Box3();
+    model.traverse(o => {
+      if (o.isMesh && o.geometry) {
+        o.geometry.computeBoundingBox();
+        if (o.geometry.boundingBox) {
+          const gb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
+          bb.union(gb);
+        }
+      }
+    });
+    const size = bb.getSize(new T.Vector3());
+    // 用 max(min.x, max.y) 范围判断：蒙皮网格可能在 X/Y/Z 任一轴异常
+    console.log("[avatar] 模型包围盒 size:", size.x.toFixed(3), size.y.toFixed(3), size.z.toFixed(3));
+    // Q 版小人目标高度 1.6（比程序化小人 2.6 略矮，更符合 Q 版比例）
+    const targetH = 1.6;
+    const s = size.y > 0.001 ? (targetH / size.y) : 1;
+    console.log("[avatar] 缩放系数:", s.toFixed(3), "（原始高", size.y.toFixed(3), "→ 目标", targetH, "）");
     wrapper.scale.setScalar(s);
-    // 模型底部对齐地面（Y=0）
-    const bb2 = new T.Box3().setFromObject(wrapper);
+    // 模型底部对齐地面（Y=0）：重新计算缩放后的包围盒
+    wrapper.updateMatrixWorld(true);
+    const bb2 = new T.Box3();
+    wrapper.traverse(o => {
+      if (o.isMesh && o.geometry) {
+        o.geometry.computeBoundingBox();
+        if (o.geometry.boundingBox) {
+          bb2.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
+        }
+      }
+    });
     wrapper.position.set(AVP[0], AVP[1] - bb2.min.y, AVP[2]);
     root.add(wrapper);
     // 播放走路/待机动画
