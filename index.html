@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>肖 · 作品集</title>
 <meta name="description" content="肖的摄影与数字视觉作品集 —— X100 像素世界系列。">
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <meta name="theme-color" content="#1C2342">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C2342'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23D6F04F'/%3E%3C/svg%3E">
 <!--
@@ -234,6 +235,24 @@ body.flat #gl,body.flat #labels{display:none}
 .case .ci{padding:14px 16px 16px}
 .case h4{margin:0 0 8px;font-size:15px;line-height:1.5}
 .case .ci small{color:var(--accent);font-weight:700}
+
+/* guestbook 留言板 */
+.gb{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.gb-status{font-size:13px;color:var(--muted)}
+.gb-list{display:flex;flex-direction:column;gap:12px}
+.gb-item{display:flex;gap:14px;background:#fff;border-radius:18px;padding:16px 18px;border:1.5px solid rgba(28,35,66,.08);animation:hbin .4s cubic-bezier(.2,.9,.3,1) backwards}
+.gb-av{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--lime));color:#fff;font-family:var(--f-cn-display);font-weight:700;font-size:18px}
+.gb-body{min-width:0;flex:1}
+.gb-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gb-head b{font-size:14.5px;font-family:var(--f-cn-display)}
+.gb-head time{font-size:12px;color:var(--muted)}
+.gb-text{margin:6px 0 0;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.gb-form{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:20px;padding:18px;border:1.5px solid rgba(28,35,66,.1)}
+.gb-row input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-family:inherit}
+.gb-form textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;font-family:inherit;resize:vertical;line-height:1.6}
+.gb-row input:focus,.gb-form textarea:focus{outline:none;border-color:var(--accent)}
+.gb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gb-note{font-size:12px;color:var(--muted)}
 
 /* works */
 .wk{--wfg:var(--ink);grid-column:span 3;display:flex;flex-direction:column;gap:14px;padding:14px 14px 20px;border-radius:24px;background:var(--wbg,#EDF1F8);color:var(--wfg);min-width:0;overflow:hidden;animation:hbin .55s cubic-bezier(.2,.9,.3,1) backwards;transition:transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s}
@@ -552,16 +571,10 @@ window.SITE = {
         "badges": ["摄影", "像素艺术", "视觉设计", "视频剪辑"],
         "toolbox": ["PS", "剪映", "Premiere", "Figma", "HTML", "小程序"]
       } },
-    { "id": "journey", "type": "journey", "label": "经历", "en": "experience", "style": "book",
-      "title": "我走过的路", "subtitle": "Chapters.", "lede": "每一段经历都是一章，点目录或翻页看看。",
+    { "id": "journey", "type": "journey", "label": "留言板", "en": "guestbook", "style": "guestbook",
+      "title": "留个言吧", "subtitle": "Leave a note.", "lede": "欢迎留下你的评价或想法 —— 每个人都能写，但只有写下的人本人能看到它一直保留在这里。",
       "data": {
-        "items": [
-          { "org": "数字媒体\n专业", "yr": "2025 – 至今", "title": "大一 · 视觉与影像", "pic": "school", "pts": ["系统学习摄影、影像与数字视觉创作", "专注像素艺术与赛博风格的视觉表达", "课余持续产出个人摄影与短片作品"], "note": "摄影 · 影像 · 创作" },
-          { "org": "X100 像素\n世界系列", "yr": "2026", "title": "个人摄影企划 · 进行中", "pic": "web", "pts": ["策划并拍摄多主题像素风格摄影系列", "搭建个人作品集网站，沉淀创作"], "note": "企划 · 拍摄 · 建站" }
-        ],
-        "cases": [
-          { "t": "X100 像素世界系列创作手记", "org": "个人企划", "tags": ["摄影", "像素"], "bg": "#AFC3E6", "pic": "web", "article": 0 }
-        ]
+        "placeholder": "说说你对这个网站、这些作品的想法…"
       } },
     { "id": "works", "type": "works", "label": "作品", "en": "works", "style": "bento",
       "title": "X100 像素世界", "subtitle": "Selected works.", "lede": "我的像素风格摄影系列。照片正在整理中，会陆续放上来。",
@@ -622,6 +635,10 @@ window.SITE = {
    0. 读取内容 + 小工具
    ===================================================================== */
 const PRISTINE = "<!doctype html>\n" + document.documentElement.outerHTML;
+// 云服务客户端（留言板数据持久化）—— 人人可读、人人可写、不可改删
+const CLOUD_CONFIG = { endpoint: "https://zpj-guestbook.app.workbuddy.host", oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth", publishableKey: "wbpk_tp9v7P5sQ86oem0E21hXdU_5mR168IxBayPaH7svI9Z3KwdX3ioYuda" };
+let cloud = null;
+try { if (window.WorkBuddyCloud && window.WorkBuddyCloud.createWorkBuddyCloud) cloud = window.WorkBuddyCloud.createWorkBuddyCloud(CLOUD_CONFIG); } catch (e) { console.warn("云服务初始化失败", e); }
 const DRAFT_KEY = "site3d-draft:" + location.pathname;
 const EDIT_MODE = !!(window.SITE && window.SITE.demo) || /[?&]edit\b/.test(location.search);  // 模板 / 预览 / 地址加 ?edit：可以导入、放照片、下载成品
 let SITE = window.SITE || { demo: true, modules: [] };
@@ -723,13 +740,16 @@ const RENDER = {
       ${(d.toolbox || []).length ? `<div class="h3">工具箱</div><div class="chips">${d.toolbox.map(t => `<i>${esc(t)}</i>`).join("")}</div>` : ""}
       ${(d.badges || []).length ? `<div class="badges">${d.badges.map(b => `<span>${esc(b)}</span>`).join("")}</div>` : ""}</div></div>`;
   },
-  journey(m) { const d = m.data || {}, items = d.items || [];
-    let body;
-    if (m.style === "timeline") body = `<div class="tl">${items.map((it, i) => `<article style="animation-delay:${i * .06}s"><div class="yr">${esc(it.yr || "")}</div><h4>${esc(String(it.org || "").replace(/\n/g, " "))}<small>${esc(it.title || "")}</small></h4>${it.desc ? `<p style="margin:0">${esc(it.desc)}</p>` : ""}${(it.pts || []).length ? `<ul>${it.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</article>`).join("")}</div>`;
-    else if (m.style === "cards") body = `<div class="hb">${items.map(it => `<section style="--hbg:${esc(it.bg || "#fff")}"><div class="yr" style="font-family:var(--f-hand);color:var(--accent);font-size:19px">${esc(it.yr || "")}</div><div class="hbh"><h4>${esc(String(it.org || "").replace(/\n/g, " "))}</h4></div><b>${esc(it.title || "")}</b>${(it.pts || []).length ? `<ul style="margin:0;padding-left:1.2em;font-size:13.5px">${it.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : `<p>${esc(it.desc || "")}</p>`}</section>`).join("")}</div>`;
-    else body = `<div class="book"><div class="toc"><div class="tt">Contents · 目录</div>${items.map((it, i) => `<button type="button" data-pg="${i}"><em>${pad2(i + 1)}</em>${esc(String(it.org || "").replace(/\n/g, " "))}</button>`).join("")}</div><div><div class="spread" id="spread"></div><div class="bnav"><button type="button" id="bprev">← 上一章</button><span id="bpno"></span><button type="button" id="bnext">下一章 →</button></div></div></div>`;
-    const cases = (d.cases || []).length ? `<div class="h3">项目复盘 · Case studies</div><div class="cases">${d.cases.map(c => `<button type="button" class="case" data-art="${c.article == null ? "" : c.article}"><div class="cv" style="--cbg:${esc(c.bg || "#AFC3E6")}">${esc(c.org || "")}${pic(c.pic)}</div><div class="ci"><h4>${esc(c.t)}</h4><div class="chips">${(c.tags || []).map(t => `<i>${esc(t)}</i>`).join("")}</div>${c.article != null ? `<small>读完整复盘 →</small>` : ""}</div></button>`).join("")}</div>` : "";
-    return head(m) + body + cases;
+  journey(m) { const d = m.data || {};
+    return head(m) + `<div class="gb">
+      <div class="gb-status" id="gb-status">正在加载留言…</div>
+      <div class="gb-list" id="gb-list"></div>
+      <form class="gb-form" id="gb-form">
+        <div class="gb-row"><input id="gb-name" maxlength="20" placeholder="你的昵称（可选）" autocomplete="off"></div>
+        <textarea id="gb-text" maxlength="500" placeholder="${esc(d.placeholder || "写下你的留言…")}" rows="3"></textarea>
+        <div class="gb-bar"><span class="gb-note">每个人都能写，但评论发出后不能修改或删除。</span><button type="submit" class="btn main" id="gb-send">留言</button></div>
+      </form>
+    </div>`;
   },
   works(m) { const d = m.data || {};
     const media = (w, i) => {
@@ -777,19 +797,38 @@ const RENDER = {
 /* ---------- 交互初始化 ---------- */
 const INIT = {
   journey(m, root) {
-    root.querySelectorAll(".case").forEach(b => b.addEventListener("click", () => { const a = b.dataset.art; if (a !== "") openArticle(+a, m.id); }));
-    const sp = root.querySelector("#spread"); if (!sp) return;
-    const items = (m.data || {}).items || []; let cur = 0;
-    const tints = ["#F4EEE6", "#E2E9F6", "#FBE0E2", "#EEF8C9", "#E9DDF5", "#FFE3CF"];
-    const draw = (dir) => { const it = items[cur] || {};
-      sp.innerHTML = `<div class="pg l" style="--pgc:${tints[cur % tints.length]}"><span class="no">Chapter ${pad2(cur + 1)}</span><div class="big">${esc(it.org || "")}</div><div class="yr">${esc(it.yr || "")}</div><div class="pic">${pic(it.pic)}</div></div><div class="pg"><span class="no">做了什么 · What I did</span><h4>${esc(it.title || "")}</h4>${it.desc ? `<p style="margin:0;color:#4a5170">${esc(it.desc)}</p>` : ""}<ul>${(it.pts || []).map(p => `<li>${esc(p)}</li>`).join("")}</ul><div class="notes">${String(it.note || "").split(/\s*·\s*/).filter(Boolean).slice(0, 3).map(n => `<span>${esc(n)}</span>`).join("")}</div></div>${dir ? `<div class="flip${dir < 0 ? " back" : ""}"></div>` : ""}`;
-      root.querySelectorAll(".toc button").forEach((b, i) => b.classList.toggle("on", i === cur));
-      root.querySelector("#bprev").disabled = cur === 0; root.querySelector("#bnext").disabled = cur === items.length - 1;
-      root.querySelector("#bpno").textContent = `${cur + 1} / ${items.length}`; };
-    const to = i => { if (i < 0 || i >= items.length || i === cur) return; const dir = i > cur ? 1 : -1; cur = i; draw(dir); };
-    root.querySelector("#bprev").onclick = () => to(cur - 1); root.querySelector("#bnext").onclick = () => to(cur + 1);
-    root.querySelectorAll(".toc button").forEach(b => b.onclick = () => to(+b.dataset.pg));
-    draw(0); PANEL_KEYS = e => { if (e.key === "ArrowRight") to(cur + 1); if (e.key === "ArrowLeft") to(cur - 1); };
+    const list = root.querySelector("#gb-list"), status = root.querySelector("#gb-status"), form = root.querySelector("#gb-form");
+    const nameEl = root.querySelector("#gb-name"), textEl = root.querySelector("#gb-text"), sendBtn = root.querySelector("#gb-send");
+    // 时间格式化
+    const fmt = t => { if (!t) return ""; const d = new Date(t); if (isNaN(d)) return ""; const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+    // 渲染一条留言
+    const one = c => `<article class="gb-item"><div class="gb-av">${esc((c.owner_name || "匿名").charAt(0))}</div><div class="gb-body"><div class="gb-head"><b>${esc(c.owner_name || "匿名")}</b><time>${esc(fmt(c.created_at))}</time></div><p class="gb-text">${esc(c.content)}</p></div></article>`;
+    // 加载留言
+    const load = async () => {
+      if (!cloud) { status.textContent = "留言功能暂不可用（云服务未连接）"; return; }
+      status.textContent = "正在加载留言…";
+      const { data, error } = await cloud.database.from("comments").select("*").order("created_at", { ascending: false }).limit(100);
+      if (error) { status.textContent = "留言加载失败，请稍后再试"; return; }
+      const rows = Array.isArray(data) ? data : [];
+      status.textContent = rows.length ? `共 ${rows.length} 条留言` : "还没有留言，来做第一个留言的人吧 ✨";
+      list.innerHTML = rows.map(one).join("");
+    };
+    // 提交留言
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const content = textEl.value.trim(), name = nameEl.value.trim();
+      if (!content) { textEl.focus(); return; }
+      if (!cloud) { status.textContent = "留言功能暂不可用（云服务未连接）"; return; }
+      sendBtn.disabled = true; sendBtn.textContent = "发送中…";
+      const payload = { content };
+      if (name) payload.owner_name = name;
+      const { error } = await cloud.database.from("comments").insert(payload);
+      sendBtn.disabled = false; sendBtn.textContent = "留言";
+      if (error) { status.textContent = "留言失败，请稍后再试"; return; }
+      textEl.value = "";
+      await load();
+    });
+    load();
   },
   works(m, root) { const items = (m.data || {}).items || [];
     root.querySelectorAll(".media[data-v]").forEach(box => box.querySelector(".play").addEventListener("click", () => {
@@ -1007,7 +1046,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#lightbox").
   $("#nav").querySelectorAll("button").forEach(b => b.onclick = () => goTo(b.dataset.go));
   $("#logo").onclick = () => goTo("home");
   const chat = firstOf("chat"); if (chat) { const f = $("#chatfab"); f.hidden = false; f.querySelector("span").textContent = chat.label || "和我聊聊"; f.onclick = () => goTo(chat.id); }
-  $("#flatgrid").innerHTML = MODS.map(m => `<button type="button" data-go="${esc(m.id)}"><span>${{ about: "🙋", journey: "📖", works: "🎬", products: "🚀", articles: "✍️", hobbies: "🎹", travel: "🗺️", contact: "💌", chat: "💬", custom: "✨" }[m.type]}</span>${esc(m.label)}<small>${esc(m.en)}</small></button>`).join("");
+  $("#flatgrid").innerHTML = MODS.map(m => `<button type="button" data-go="${esc(m.id)}"><span>${{ about: "🙋", journey: "📝", works: "🎬", products: "🚀", articles: "✍️", hobbies: "🎹", travel: "🗺️", contact: "💌", chat: "💬", custom: "✨" }[m.type]}</span>${esc(m.label)}<small>${esc(m.en)}</small></button>`).join("");
   $("#flatgrid").querySelectorAll("button").forEach(b => b.onclick = () => goTo(b.dataset.go));
   $("#daynight").onclick = () => { document.body.classList.toggle("night"); $("#daynight").textContent = document.body.classList.contains("night") ? "☀" : "☾"; SCENE_API && SCENE_API.night(document.body.classList.contains("night")); };
 })();
