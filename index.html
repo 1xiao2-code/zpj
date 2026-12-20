@@ -1355,17 +1355,56 @@ const SCENES = {
       const fan = (x, y) => { const f = K.tor(.14, .03, "#2A2140"); at(f, x, y, .35); f.rotation.x = Math.PI / 2; pcCase.add(f); const c = glow(.1, .1, .02, "#FF2D78"); at(c, x, y, .36); pcCase.add(c); };
       fan(-.1, 1.3); fan(-.1, .5);
       at(pcCase, 4.6, 0, -5.3); S.add(pcCase); slot("pc", pcCase, ["about"]);
-      // ==== 通顶大展示柜（占整面左墙，沿 z 方向延伸，多层玻璃门 + 灯带）→ journey ====
-      const figure = (bodyC, baseC, h) => grp(at(K.rbox(.22, .3, .22, baseC, .03), 0, .15, 0), at(K.cyl(.08, .08, h * .4, bodyC, 12), 0, .3 + h * .2, 0), at(K.sph(.11, "#E8C9A8", 12), 0, .3 + h * .4 + .11, 0), at(glow(.2, .04, .04, bodyC), 0, .03, 0));
+      // ==== 通顶大展示柜（占整面左墙，沿 z 方向延伸，多层展示 + 灯带）→ journey ====
+      const figure = (bodyC, baseC, h) => grp(at(glow(.3, .32, .3, baseC), 0, .16, 0), at(new K.T.Mesh(new K.T.CylinderGeometry(.1, .1, h * .4, 12), new K.T.MeshBasicMaterial({ color: bodyC })), 0, .32 + h * .2, 0), at(K.sph(.13, "#E8C9A8", 12), 0, .32 + h * .4 + .13, 0), at(glow(.26, .05, .05, bodyC), 0, .04, 0));
+      // 无畏契约角色钥匙扣：钥匙环 + 圆形角色挂坠（主体发光，夜景下清晰）
+      const glowCyl = (r, h, c) => new K.T.Mesh(new K.T.CylinderGeometry(r, r, h, 20), new K.T.MeshBasicMaterial({ color: c }));
+      const keychain = (c, accent) => grp(
+        at(K.tor(.12, .02, "#C8CCD8"), 0, .66, 0),  // 钥匙环
+        at(K.cyl(.015, .015, .14, "#C8CCD8", 6), 0, .52, 0),  // 链子
+        at(glowCyl(.28, .07, c), 0, .34, 0),  // 挂坠主体（圆形发光牌）
+        at(glowCyl(.3, .025, accent), 0, .34, 0),  // 发光描边
+        at(K.sph(.09, "#FFFFFF", 10), 0, .34, .04)  // 高光
+      );
+      // 无畏契约角色（标志色）
+      const valorant = [
+        { name: "猎枭", c: "#4ECDC4", a: "#2AA9A0" },  // Sova 青蓝
+        { name: "捷风", c: "#E8F4F8", a: "#9ACDD8" },  // Jett 白青
+        { name: "凤凰", c: "#FF6B35", a: "#E04E1F" },  // Phoenix 橙红
+        { name: "雷兹", c: "#FFA500", a: "#E08A00" },  // Raze 亮橙
+        { name: "毒蝰", c: "#4ADE80", a: "#2AAE5F" },  // Viper 绿
+        { name: "夜露", c: "#7C5CFF", a: "#5C3CE0" }   // Yoru 紫蓝
+      ];
       // 柜体：贴左墙（x=-6 附近），沿 z 方向长 5.6，深 .7，通顶高 6.4
-      const cabinet = grp(at(K.rbox(.7, 6.4, 5.6, "#241B3A", .06), 0, 3.2, 0), at(K.rbox(.03, 6.2, 5.4, "#3A2C5C", .01), .34, 3.2, 0));
+      // 内部用亮色背板（提亮背景，衬托发光装饰）
+      const cabinet = grp(at(K.rbox(.7, 6.4, 5.6, "#241B3A", .06), 0, 3.2, 0), at(K.rbox(.04, 6.0, 5.2, "#3B2F58", .02), -.32, 3.2, 0));
       // 内部竖隔板（分成 4 列）
-      for (let c = 0; c < 5; c++) cabinet.add(at(K.rbox(.6, 6.2, .06, "#3A2C5C", .02), 0, 3.2, -2.24 + c * 1.12));
+      for (let c = 0; c < 5; c++) cabinet.add(at(K.rbox(.6, 6.2, .06, "#4A3A6E", .02), 0, 3.2, -2.24 + c * 1.12));
       // 内部横层板（4 层）
-      for (let r = 0; r < 4; r++) cabinet.add(at(K.rbox(.6, .06, 5.4, "#3A2C5C", .02), 0, .9 + r * 1.55, 0));
-      // 每格放手办（4 列 × 4 层）
+      for (let r = 0; r < 4; r++) cabinet.add(at(K.rbox(.6, .06, 5.4, "#4A3A6E", .02), 0, .9 + r * 1.55, 0));
+      // 每格放装饰：下层放手办小人，上层放无畏契约角色钥匙扣
       const figCols = [["#FF2D78", "#00E5FF", "#8C5CFF", "#39FF88"], ["#39FF88", "#FFD84D", "#FF2D78", "#8C5CFF"], ["#00E5FF", "#8C5CFF", "#39FF88", "#FFD84D"], ["#FF2D78", "#FFD84D", "#00E5FF", "#8C5CFF"]];
-      for (let col = 0; col < 4; col++) for (let row = 0; row < 4; row++) cabinet.add(at(figure(figCols[col][row], "#2A1F44", .5 + (col * 7 + row) % 3 * .05), .1, .7 + row * 1.55, -1.68 + col * 1.12));
+      for (let col = 0; col < 4; col++) {
+        for (let row = 0; row < 4; row++) {
+          const z = -1.68 + col * 1.12, y = .7 + row * 1.55;
+          if (row < 2) {
+            // 下两层：手办小人
+            cabinet.add(at(figure(figCols[col][row], "#2A1F44", .55 + (col * 7 + row) % 3 * .06), .1, y, z));
+          } else {
+            // 上两层：无畏契约角色钥匙扣（循环取角色）
+            const v = valorant[(col * 2 + (row - 2)) % valorant.length];
+            cabinet.add(at(keychain(v.c, v.a), .14, y + .05, z));
+          }
+        }
+      }
+      // 柜顶挂一个大耳机（横跨柜顶，作为装饰）
+      const cabHeadset = grp(at(glow(.9, .18, .22, "#7A5CBE"), 0, .09, 0), at(glow(.2, .7, .22, "#7A5CBE"), -.5, .45, 0), at(glow(.2, .7, .22, "#7A5CBE"), .5, .45, 0), at(glow(.9, .05, .05, "#8C5CFF"), 0, .16, .12), at(glow(.12, .12, .05, "#00E5FF"), -.5, .2, .12), at(glow(.12, .12, .05, "#00E5FF"), .5, .2, .12));
+      // 耳机挂在柜子正面（+x 朝房间）中部偏上
+      cabHeadset.rotation.y = -Math.PI / 2; at(cabHeadset, .5, 5.4, .6); cabinet.add(cabHeadset);
+      // 柜子正面挂一个键盘（装饰，斜挂展示）
+      const cabKb = grp(at(glow(1.5, .14, .5, "#2A2140"), 0, 0, 0), at(glow(1.4, .03, .03, "#FF2D78"), 0, .1, .26));
+      for (let i = 0; i < 6; i++) cabKb.add(at(glow(.1, .03, .18, "#5A4A8A"), -.65 + i * .26, .08, .2));
+      cabKb.rotation.y = -Math.PI / 2; cabKb.rotation.z = -.15; at(cabKb, .5, 3.2, 2.4); cabinet.add(cabKb);
       // 手办柜内嵌灯带（每列顶部发光，暖色）+ 门框发光边
       for (let col = 0; col < 4; col++) { const lt = glow(.04, 5.8, .04, col % 2 ? "#39FF88" : "#00E5FF"); at(lt, .3, 3.2, -1.68 + col * 1.12); cabinet.add(lt); }
       const cabEdgeTop = glow(.05, .04, 5.4, "#8C5CFF"); at(cabEdgeTop, .35, 6.35, 0); cabinet.add(cabEdgeTop);
