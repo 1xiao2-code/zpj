@@ -1307,22 +1307,31 @@ const SCENES = {
       // 地面霓虹地脚线（踢脚线洗墙光）
       const baseGlow = (x, z, w, axis) => { const g = grp(); const seg = 14; for (let i = 0; i < seg; i++) { const s = glow(w / seg - .03, .03, .03, i % 2 ? "#8C5CFF" : "#FF2D78"); if (axis === "x") at(s, x - w / 2 + (i + .5) * w / seg, .05, z); else at(s, x, .05, z - w / 2 + (i + .5) * w / seg); g.add(s); } S.add(g); };
       baseGlow(0, -5.9, 11.6, "x"); baseGlow(-5.9, 0, 11.6, "z");
-      // ==== 电竞桌 + 显示器增高支架 + 曲面显示器 ====
-      S.add(at(K.rbox(5.6, .18, 2.2, "#0D0B14", .04), -.4, 2.32, -4.8));  // 桌面
-      S.add(at(K.rbox(.4, .2, .4, "#0D0B14", .03), -2.6, 1.05, -4.9), at(K.rbox(.4, .2, .4, "#0D0B14", .03), 1.8, 1.05, -4.9));  // 桌腿
-      // 显示器增高支架（桌面增高架，带 RGB 底边）
-      const riser = grp(at(K.rbox(4.6, .14, .9, "#16111E", .03), 0, 0, 0), at(K.rbox(.3, .22, .9, "#0D0B14", .02), -2.1, .14, 0), at(K.rbox(.3, .22, .9, "#0D0B14", .02), 2.1, .14, 0), at(glow(4.4, .03, .03, "#00E5FF"), 0, .08, .45));
-      at(riser, -.4, DY + .16, -4.8); S.add(riser);
-      // 曲面显示器（大屏）→ works，放在增高架上
+      // ==== 电竞桌（靠墙横向长桌，进深较浅）+ 双显示器 + 白色主机 ====
+      // 桌面：宽 6.6、进深 1.8、靠后墙
+      S.add(at(K.rbox(6.6, .18, 1.8, "#0D0B14", .04), 0, 2.32, -5.0));  // 桌面
+      // 两条侧板桌腿（白色，参照图升降桌样式，更轻盈）
+      S.add(at(K.rbox(.08, 2.1, 1.6, "#E8E6F0", .02), -3.2, 1.15, -5.0), at(K.rbox(.08, 2.1, 1.6, "#E8E6F0", .02), 3.2, 1.15, -5.0));
+      // 桌面后沿 RGB 底边灯带
+      S.add(at(glow(6.4, .03, .03, "#00E5FF"), 0, 2.4, -5.85));
+      // ==== 主显示器（横屏，桌面中央偏右）====
       const monScr = K.tex(512, 288, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#0A0E24"); g.addColorStop(1, "#2A1040"); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = "#00E5FF"; x.lineWidth = 6; x.strokeRect(8, 8, w - 16, h - 16); x.fillStyle = "#00E5FF"; x.fillRect(24, 24, 180, 16); x.fillStyle = "#FF2D78"; x.fillRect(24, 56, 260, 12); x.fillRect(24, 80, 200, 12); x.fillStyle = "#8C5CFF"; x.fillRect(24, 140, 320, 60); x.fillStyle = "#39FF88"; x.fillRect(24, 220, 120, 14); x.fillStyle = "#fff"; x.font = "bold 40px monospace"; x.fillText(">", w - 60, h - 40); });
-      const mon = grp(at(K.rbox(4.4, 2.5, .18, "#0A0A12", .04), 0, 0, 0), at(K.plane(4.2, 2.35, monScr, true), 0, 0, .1));
-      // 显示器背面 RGB 光晕（专业电竞房的氛围核心：背光投射到墙上）
-      const monGlow = K.plane(4.6, 2.6, K.tex(256, 160, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2); g.addColorStop(0, "rgba(0,229,255,.55)"); g.addColorStop(.5, "rgba(140,92,255,.25)"); g.addColorStop(1, "rgba(140,92,255,0)"); x.fillStyle = g; x.fillRect(0, 0, w, h); }), true);
-      monGlow.position.set(0, 0, -.16); mon.add(monGlow);
-      // 显示器支架（双立柱 + 底座，放在增高架上）
-      const monStand = grp(at(K.rbox(.34, .06, .4, "#0A0A12", .02), 0, 0, 0), at(K.cyl(.045, .045, .72, "#0A0A12", 8), -.24, .38, 0), at(K.cyl(.045, .045, .72, "#0A0A12", 8), .24, .38, 0), at(K.rbox(.7, .05, .16, "#0A0A12", .02), 0, .74, 0));
-      at(monStand, -.4, DY + .32, -4.8); S.add(monStand);
-      at(mon, -.4, DY + .34 + 1.4, -4.8); S.add(mon); slot("monitor", mon, ["works"]);
+      const mon = grp(at(K.rbox(3.4, 1.9, .16, "#0A0A12", .04), 0, 0, 0), at(K.plane(3.22, 1.78, monScr, true), 0, 0, .09));
+      // 显示器背面 RGB 光晕
+      const monGlow = K.plane(3.6, 2.0, K.tex(256, 160, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2); g.addColorStop(0, "rgba(0,229,255,.55)"); g.addColorStop(.5, "rgba(140,92,255,.25)"); g.addColorStop(1, "rgba(140,92,255,0)"); x.fillStyle = g; x.fillRect(0, 0, w, h); }), true);
+      monGlow.position.set(0, 0, -.12); mon.add(monGlow);
+      // 主显支架（单立柱 + 底座）
+      const monStand = grp(at(K.rbox(.5, .06, .36, "#0A0A12", .02), 0, 0, 0), at(K.cyl(.045, .045, .6, "#0A0A12", 8), 0, .32, 0), at(K.rbox(.6, .05, .3, "#0A0A12", .02), 0, .62, 0));
+      at(monStand, 1.1, DY + .1, -4.75); S.add(monStand);
+      at(mon, 1.1, DY + .1 + 1.15, -4.75); S.add(mon); slot("monitor", mon, ["works"]);
+      // ==== 副显示器（竖屏，桌面左侧，竖向 9:16）====
+      const mon2Scr = K.tex(288, 512, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#12102A"); g.addColorStop(1, "#1E0A36"); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = "#8C5CFF"; x.lineWidth = 5; x.strokeRect(8, 8, w - 16, h - 16); x.fillStyle = "#FF2D78"; x.fillRect(24, 40, 200, 40); x.fillStyle = "#39FF88"; x.fillRect(24, 100, 240, 16); x.fillRect(24, 130, 180, 16); x.fillStyle = "#00E5FF"; x.fillRect(24, 170, 220, 80); x.fillStyle = "#8C5CFF"; x.fillRect(24, 270, 150, 30); x.fillStyle = "#fff"; x.font = "bold 36px monospace"; x.fillText("|", w - 40, h - 40); });
+      const mon2 = grp(at(K.rbox(1.75, 2.9, .14, "#0A0A12", .03), 0, 0, 0), at(K.plane(1.62, 2.76, mon2Scr, true), 0, 0, .08));
+      const mon2Glow = K.plane(1.95, 3.05, K.tex(160, 256, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 8, w / 2, h / 2, w / 2); g.addColorStop(0, "rgba(140,92,255,.5)"); g.addColorStop(1, "rgba(140,92,255,0)"); x.fillStyle = g; x.fillRect(0, 0, w, h); }), true);
+      mon2Glow.position.set(0, 0, -.1); mon2.add(mon2Glow);
+      const mon2Stand = grp(at(K.rbox(.4, .05, .3, "#0A0A12", .02), 0, 0, 0), at(K.cyl(.04, .04, .5, "#0A0A12", 8), 0, .26, 0), at(K.rbox(.5, .04, .26, "#0A0A12", .02), 0, .52, 0));
+      at(mon2Stand, -2.0, DY + .1, -4.7); S.add(mon2Stand);
+      at(mon2, -2.0, DY + .1 + 1.62, -4.7); S.add(mon2); slot("monitor2", mon2, ["works"]);
       // ==== 电竞椅 ==== → about（坐的位置对应"我"）
       const gc = (c) => { const m = new K.T.MeshBasicMaterial({ color: c }); return m; };
       const seat = K.rbox(1.1, .18, 1.1, "#0A0A12", .1); at(seat, 0, 1.25, 0);
@@ -1334,69 +1343,85 @@ const SCENES = {
       gChair.add(at(K.cyl(.06, .06, .7, "#0A0A12", 8), 0, .35, 0));  // 中心柱
       gChair.add(at(grp(at(K.rbox(1.3, .08, .08, "#0A0A12", .02), 0, 0, 0), at(K.rbox(.08, .08, 1.3, "#0A0A12", .02), 0, 0, 0)), 0, .06, 0));  // 五星脚
       gChair.rotation.y = Math.PI; at(gChair, 1.6, 0, -2.9); S.add(gChair); slot("chair", gChair, ["about"]);
-      // ==== 主机箱（侧透 + 水冷 RGB）=== → about
-      const pcCase = grp(at(K.rbox(.9, 2.2, 2.0, "#0A0A12", .05), 0, 1.1, 0), at(K.rbox(.02, 1.8, 1.6, "#1A1430", .01), .46, 1.15, 0));
-      const cpuGlow = glow(.4, 1.2, .4, "#8C5CFF"); at(cpuGlow, -.1, 1.15, .2);
-      const cpuGlow2 = glow(.3, .3, .3, "#00E5FF"); at(cpuGlow2, -.2, 1.6, -.3);
+      // ==== 主机箱（白色立式，放在桌下地面）=== → about
+      const pcCase = grp(at(K.rbox(.5, 1.8, 1.4, "#F0F0F5", .05), 0, .9, 0), at(K.rbox(.02, 1.5, 1.1, "#1A1430", .01), .26, .95, 0));
+      // 机箱前面板发光条（细长 RGB）
+      const cpuGlow = glow(.03, 1.4, .08, "#8C5CFF"); at(cpuGlow, -.24, .9, .5);
+      const cpuGlow2 = glow(.12, .12, .03, "#00E5FF"); at(cpuGlow2, -.24, .6, .3);
       pcCase.add(cpuGlow, cpuGlow2);
-      const fan = (x, y) => { const f = K.tor(.18, .04, "#2A2140"); at(f, x, y, .2); f.rotation.x = Math.PI / 2; pcCase.add(f); const c = glow(.12, .12, .02, "#FF2D78"); at(c, x, y, .21); pcCase.add(c); };
-      fan(-.2, 1.9); fan(-.2, .4);
-      at(pcCase, 4.9, 0, -5.1); S.add(pcCase); slot("pc", pcCase, ["about"]);
-      // ==== 手办展示柜 + 灯带 → journey ====
-      const figure = (bodyC, baseC, h) => grp(at(K.rbox(.26, .34, .26, baseC, .03), 0, .17, 0), at(K.cyl(.09, .09, h * .4, bodyC, 12), 0, .34 + h * .2, 0), at(K.sph(.13, "#E8C9A8", 12), 0, .34 + h * .4 + .13, 0), at(glow(.24, .05, .05, bodyC), 0, .03, 0));
-      const cabinet = grp(at(K.rbox(2.0, 2.4, 1.0, "#3A2C5C", .05), 0, 1.2, 0), at(K.rbox(1.86, 2.26, .03, "#4A3A6E", .01), 0, 1.2, .46));
-      [[-0.55, "#FF2D78"], [0, "#00E5FF"], [.55, "#8C5CFF"]].forEach(([x, c], i) => cabinet.add(at(figure(c, i === 1 ? "#FFD84D" : "#3A2C5C", .7 + i * .08), x, .55, .28)));
-      // 手办柜内嵌灯带（顶部 + 底部发光，会呼吸）+ 发光边框
-      const cabTop = glow(1.8, .06, .06, "#39FF88"); at(cabTop, 0, 2.25, .42); cabinet.add(cabTop);
-      const cabBot = glow(1.8, .06, .06, "#00E5FF"); at(cabBot, 0, .28, .42); cabinet.add(cabBot);
-      const cabEdge = glow(1.9, .04, .04, "#8C5CFF"); at(cabEdge, 0, 1.2, .48); cabinet.add(cabEdge);
-      at(cabinet, 4.4, 0, -2.8); S.add(cabinet); slot("trophy", cabinet, ["journey"]);
-      // ==== 街机 ==== → hobbies
-      const arcScr = K.tex(160, 140, (x, w, h) => { x.fillStyle = "#0A0E24"; x.fillRect(0, 0, w, h); x.fillStyle = "#39FF88"; for (let i = 0; i < 5; i++) x.fillRect(20 + i * 26, 30 + (i % 2) * 20, 14, 14); x.fillStyle = "#FF2D78"; x.fillRect(70, 100, 20, 14); });
-      const arcBody = K.rbox(1.3, 3.4, 1.1, "#0D0B14", .06);
-      const arcTop = K.rbox(1.15, .5, .6, "#1A1430", .05);
-      const arcScreen = K.plane(1.0, .9, arcScr, true);
-      const arcGlow = glow(.9, .08, .08, "#00E5FF");
-      const arcBtn = K.rbox(1.1, .35, .08, "#FF2D78", .03);
-      const arcade = grp(at(arcBody, 0, 1.7, 0), at(arcTop, 0, 1.6, .5), at(arcScreen, 0, 2.4, .6), at(arcGlow, 0, 1.9, .56), at(arcBtn, 0, 3.3, .58));
-      arcScreen.rotation.x = -.15;
-      at(arcade, -4.6, 0, -2.0); S.add(arcade); slot("arcade", arcade, ["hobbies"]);
-      // ==== 洞洞板墙（挂耳机/手柄/收纳盒）→ contact ====
-      // 洞洞板底板（左墙，带整齐的圆孔阵列，孔洞发光更醒目）
-      const pegTex = K.tex(256, 512, (x, w, h) => { x.fillStyle = "#4A3A6E"; x.fillRect(0, 0, w, h); x.strokeStyle = "#8A6CC0"; x.lineWidth = 8; x.strokeRect(0, 0, w, h); for (let i = 0; i < 5; i++) for (let j = 0; j < 9; j++) { x.fillStyle = "#1E1436"; x.beginPath(); x.arc(28 + i * 50, 30 + j * 52, 12, 0, 7); x.fill(); x.strokeStyle = "#6A4C9E"; x.lineWidth = 3; x.stroke(); } });
-      const peg = K.plane(2.6, 4.6, pegTex, true);  // 面向 +x（朝房间内）
+      const fan = (x, y) => { const f = K.tor(.14, .03, "#2A2140"); at(f, x, y, .35); f.rotation.x = Math.PI / 2; pcCase.add(f); const c = glow(.1, .1, .02, "#FF2D78"); at(c, x, y, .36); pcCase.add(c); };
+      fan(-.1, 1.3); fan(-.1, .5);
+      at(pcCase, 4.6, 0, -5.3); S.add(pcCase); slot("pc", pcCase, ["about"]);
+      // ==== 通顶大展示柜（占整面左墙，沿 z 方向延伸，多层玻璃门 + 灯带）→ journey ====
+      const figure = (bodyC, baseC, h) => grp(at(K.rbox(.22, .3, .22, baseC, .03), 0, .15, 0), at(K.cyl(.08, .08, h * .4, bodyC, 12), 0, .3 + h * .2, 0), at(K.sph(.11, "#E8C9A8", 12), 0, .3 + h * .4 + .11, 0), at(glow(.2, .04, .04, bodyC), 0, .03, 0));
+      // 柜体：贴左墙（x=-6 附近），沿 z 方向长 5.6，深 .7，通顶高 6.4
+      const cabinet = grp(at(K.rbox(.7, 6.4, 5.6, "#241B3A", .06), 0, 3.2, 0), at(K.rbox(.03, 6.2, 5.4, "#3A2C5C", .01), .34, 3.2, 0));
+      // 内部竖隔板（分成 4 列）
+      for (let c = 0; c < 5; c++) cabinet.add(at(K.rbox(.6, 6.2, .06, "#3A2C5C", .02), 0, 3.2, -2.24 + c * 1.12));
+      // 内部横层板（4 层）
+      for (let r = 0; r < 4; r++) cabinet.add(at(K.rbox(.6, .06, 5.4, "#3A2C5C", .02), 0, .9 + r * 1.55, 0));
+      // 每格放手办（4 列 × 4 层）
+      const figCols = [["#FF2D78", "#00E5FF", "#8C5CFF", "#39FF88"], ["#39FF88", "#FFD84D", "#FF2D78", "#8C5CFF"], ["#00E5FF", "#8C5CFF", "#39FF88", "#FFD84D"], ["#FF2D78", "#FFD84D", "#00E5FF", "#8C5CFF"]];
+      for (let col = 0; col < 4; col++) for (let row = 0; row < 4; row++) cabinet.add(at(figure(figCols[col][row], "#2A1F44", .5 + (col * 7 + row) % 3 * .05), .1, .7 + row * 1.55, -1.68 + col * 1.12));
+      // 手办柜内嵌灯带（每列顶部发光，暖色）+ 门框发光边
+      for (let col = 0; col < 4; col++) { const lt = glow(.04, 5.8, .04, col % 2 ? "#39FF88" : "#00E5FF"); at(lt, .3, 3.2, -1.68 + col * 1.12); cabinet.add(lt); }
+      const cabEdgeTop = glow(.05, .04, 5.4, "#8C5CFF"); at(cabEdgeTop, .35, 6.35, 0); cabinet.add(cabEdgeTop);
+      const cabEdgeBot = glow(.05, .04, 5.4, "#8C5CFF"); at(cabEdgeBot, .35, .05, 0); cabinet.add(cabEdgeBot);
+      const cabEdgeF = glow(.05, 6.4, .04, "#8C5CFF"); at(cabEdgeF, .35, 3.2, -2.72); cabinet.add(cabEdgeF);
+      const cabEdgeB = glow(.05, 6.4, .04, "#8C5CFF"); at(cabEdgeB, .35, 3.2, 2.72); cabinet.add(cabEdgeB);
+      at(cabinet, -5.6, 0, .4); S.add(cabinet); slot("trophy", cabinet, ["journey"]);
+      // ==== 洞洞板墙（挂耳机/手柄/收纳盒，后墙电脑桌上方）→ contact ====
+      // 洞洞板底板（后墙，带整齐的圆孔阵列，孔洞发光更醒目）
+      const pegTex = K.tex(512, 256, (x, w, h) => { x.fillStyle = "#4A3A6E"; x.fillRect(0, 0, w, h); x.strokeStyle = "#8A6CC0"; x.lineWidth = 8; x.strokeRect(0, 0, w, h); for (let i = 0; i < 9; i++) for (let j = 0; j < 5; j++) { x.fillStyle = "#1E1436"; x.beginPath(); x.arc(30 + i * 52, 28 + j * 50, 12, 0, 7); x.fill(); x.strokeStyle = "#6A4C9E"; x.lineWidth = 3; x.stroke(); } });
+      const peg = K.plane(4.6, 2.6, pegTex, true);  // 面向 +z（朝房间内）
       peg.material.side = K.T.DoubleSide;
-      peg.rotation.y = Math.PI / 2;
-      at(peg, -5.86, 3.0, -0.5); S.add(peg);
+      at(peg, 1.0, 5.0, -5.85); S.add(peg);
       // 洞洞板外框（发光描边）
-      const pegFrame = at(K.rbox(.12, 4.7, 2.7, "#1A1430", .04), -5.82, 3.0, -0.5); S.add(pegFrame);
-      const pegEdge = at(glow(.06, 4.6, .06, "#8C5CFF"), -5.78, 3.0, -0.5); S.add(pegEdge);
+      const pegFrame = at(K.rbox(4.7, 2.7, .12, "#1A1430", .04), 1.0, 5.0, -5.82); S.add(pegFrame);
+      const pegEdge = at(glow(4.6, .06, .06, "#8C5CFF"), 1.0, 5.0, -5.78); S.add(pegEdge);
       // 挂着的耳机 → contact
       const headset = grp(at(K.rbox(.66, .15, .18, "#5A4A8A", .06), 0, 1.1, 0), at(K.rbox(.14, .6, .18, "#5A4A8A", .06), -.38, 1.35, 0), at(K.rbox(.14, .6, .18, "#5A4A8A", .06), .38, 1.35, 0));
       headset.add(at(glow(.66, .05, .05, "#8C5CFF"), 0, 1.16, .1));
       headset.add(at(glow(.12, .12, .05, "#00E5FF"), -.38, 1.05, .1), at(glow(.12, .12, .05, "#00E5FF"), .38, 1.05, .1));
-      headset.rotation.y = Math.PI / 2;  // 耳机面朝房间内（+x）
-      at(headset, -5.7, 3.3, -1.5); S.add(headset); slot("headset", headset, ["contact"]);
+      at(headset, 0.0, 5.2, -5.7); S.add(headset); slot("headset", headset, ["contact"]);
       // 挂着的游戏手柄
       const pad = grp(at(K.rbox(.8, .4, .16, "#5A4A8A", .08), 0, 0, 0), at(K.cyl(.08, .08, .06, "#7A5CBE", 12), -.3, .18, .1), at(K.cyl(.08, .08, .06, "#7A5CBE", 12), .3, .18, .1), at(glow(.5, .06, .06, "#FF2D78"), 0, .22, .09));
-      pad.rotation.y = Math.PI / 2;
-      at(pad, -5.7, 3.3, 0.3); S.add(pad);
+      at(pad, 1.8, 5.2, -5.7); S.add(pad);
       // 收纳盒（小盒子 + 发光标识）
       const bin = grp(at(K.rbox(.6, .5, .5, "#4A3A6E", .03), 0, .25, 0), at(glow(.5, .05, .05, "#39FF88"), 0, .52, 0));
-      bin.rotation.y = Math.PI / 2;
-      at(bin, -5.7, 3.3, 1.1); S.add(bin);
+      at(bin, 2.6, 5.2, -5.7); S.add(bin);
       // ==== 霓虹灯牌 ==== → about（品牌）
       const neon = grp(at(K.rbox(3.0, 1.2, .14, "#0A0A12", .05), 0, 0, 0), at(K.neon("GAME ON", "#FF2D78", 2.6, .85), 0, 0, .08));
-      at(neon, 2.8, 5.9, -5.72); S.add(neon);
+      at(neon, -3.0, 6.5, -5.78); S.add(neon);
+      // 用一组六边形 MeshBasicMaterial 拼成雪花/星形图案，暖黄发光
+      const hexMat = (c) => new K.T.MeshBasicMaterial({ color: c });
+      const hexTile = (c) => { const t = new K.T.Mesh(new K.T.CylinderGeometry(.28, .28, .06, 6), hexMat(c)); t.rotation.x = Math.PI / 2; return t; };  // 六边形正面朝房间（+z）
+      const honeycomb = grp();
+      // 中心 + 六个方向花瓣（雪花六角形）
+      const hexPos = [[0, 0], [0, .62], [0, -.62], [.54, .31], [.54, -.31], [-.54, .31], [-.54, -.31]];
+      hexPos.forEach(([hx, hy], i) => { const t = hexTile(i === 0 ? "#FFD84D" : i % 2 ? "#FFC23D" : "#FFB020"); at(t, hx, hy, 0); honeycomb.add(t); });
+      // 四周再补几块形成更饱满的星形
+      [[0, 1.24], [0, -1.24], [1.08, .62], [1.08, -.62], [-1.08, .62], [-1.08, -.62]].forEach(([hx, hy], i) => { const t = hexTile("#FFE08A"); at(t, hx, hy, 0); honeycomb.add(t); });
+      honeycomb.rotation.y = 0; at(honeycomb, -3.5, 4.3, -5.82); S.add(honeycomb);
+      // ==== 麦当劳"M"形霓虹灯牌（参照图，黄色拱门）====
+      const mNeon = grp();
+      const mBar = (x, y, w, h) => { const b = glow(w, h, .06, "#FFD84D"); at(b, x, y, 0); mNeon.add(b); return b; };
+      // 两个拱门 + 底座横条，组成 M
+      mBar(-.6, .4, .22, 1.2); mBar(.6, .4, .22, 1.2);        // 两条竖腿
+      mBar(-.6, 1.0, .22, .5); mBar(.6, 1.0, .22, .5);        // 中间段
+      mBar(-.32, 1.4, .34, .22); mBar(.32, 1.4, .34, .22);    // 顶部横
+      mBar(0, .75, .22, .5);                                   // 中间立柱
+      mBar(0, .2, 1.6, .18);                                   // 底部横条
+      at(mNeon, 3.4, 6.3, -5.82); S.add(mNeon);
       // ==== 桌面小物：键盘/鼠标/手柄 ====
-      const kb = K.rbox(1.6, .1, .5, "#0D0B14", .03); at(kb, -.4, DY + .14, -4.35); S.add(kb);
-      const kbGlow = glow(1.5, .02, .02, "#FF2D78"); at(kbGlow, -.4, DY + .2, -4.35); S.add(kbGlow);
-      const mouse = grp(at(K.rbox(.3, .1, .5, "#0D0B14", .08), 0, .05, 0), at(glow(.06, .02, .3, "#00E5FF"), 0, .1, .1)); at(mouse, 1.2, DY + .1, -4.3); S.add(mouse);
+      const kb = K.rbox(1.4, .1, .42, "#0D0B14", .03); at(kb, .8, DY + .1, -4.35); S.add(kb);
+      const kbGlow = glow(1.3, .02, .02, "#FF2D78"); at(kbGlow, .8, DY + .16, -4.35); S.add(kbGlow);
+      const mouse = grp(at(K.rbox(.28, .09, .46, "#0D0B14", .08), 0, .05, 0), at(glow(.06, .02, .28, "#00E5FF"), 0, .1, .1)); at(mouse, 2.3, DY + .06, -4.3); S.add(mouse);
       // ==== 落地 RGB 灯 ====
       const lp = K.lamp("#8C5CFF"); at(lp, 3.4, 0, -5.3); S.add(lp); S.lampBulbs.push(lp.userData.bulb); S.lampAt.push([3.4, 3.4, -5.3]);
       const lp2 = K.lamp("#FF2D78"); at(lp2, -3.2, 0, -5.3); S.add(lp2); S.lampBulbs.push(lp2.userData.bulb); S.lampAt.push([-3.2, 3.4, -5.3]);
-      // 后墙装饰：像素发光方块
-      const deco = [[-4.5, 2.2], [-3.2, 3.4], [3.4, 3.0], [2.0, 2.0]].map(([x, y], i) => { const b = glow(.5, .5, .08, RGB[i % 4]); at(b, x, y, -5.85); S.add(b); return b; });
+      // 后墙装饰：像素发光方块（避开蜂窝灯板与霓虹灯区域）
+      const deco = [[4.5, 3.4], [5.0, 2.2], [1.0, 4.6], [-1.0, 5.0]].map(([x, y], i) => { const b = glow(.5, .5, .08, RGB[i % 4]); at(b, x, y, -5.85); S.add(b); return b; });
       // ==== RGB 呼吸灯动画 ====
       // 把所有发光条（glow 材质）收集起来，做错峰呼吸 + 颜色流动
       const breathers = [];
@@ -1416,14 +1441,18 @@ const SCENES = {
       });
       // 霓虹灯牌「GAME ON」呼吸（粉色霓虹呼吸）
       S.anim.push(t => { const p = .75 + Math.sin(t * 1.8) * .25; neon.scale.setScalar(1 + (p - 1) * .15); });
-      // 显示器背光光晕呼吸（光晕透明度渐变）
-      S.anim.push(t => { monGlow.material.opacity = .45 + Math.sin(t * 1.2) * .25; });
-      // 手办柜灯带呼吸
-      S.anim.push(t => { const p = .6 + Math.sin(t * 2.2) * .4; cabTop.material.color.setHex(0x39FF88).multiplyScalar(p); cabBot.material.color.setHex(0x00E5FF).multiplyScalar(.6 + Math.sin(t * 2.2 + 1.5) * .4); cabEdge.material.color.setHex(0x8C5CFF).multiplyScalar(.5 + Math.sin(t * 1.6 + .8) * .35); });
+      // 显示器背光光晕呼吸（光晕透明度渐变，主显+副显）
+      S.anim.push(t => { monGlow.material.opacity = .45 + Math.sin(t * 1.2) * .25; mon2Glow.material.opacity = .45 + Math.sin(t * 1.2 + 1) * .25; });
+      // 手办柜灯带呼吸（遍历柜内每层灯带 + 门框发光边）
+      S.anim.push(t => { const p = .6 + Math.sin(t * 2.2) * .4; cabinet.children.forEach(ch => { if (ch.isMesh && ch.material && ch.material.isMeshBasicMaterial && ch.material.color) { const c = ch.material.color.getHex(); if (c === 0x39FF88) ch.material.color.setHex(0x39FF88).multiplyScalar(p); else if (c === 0x00E5FF) ch.material.color.setHex(0x00E5FF).multiplyScalar(.6 + Math.sin(t * 2.2 + 1.5) * .4); else if (c === 0x8C5CFF) ch.material.color.setHex(0x8C5CFF).multiplyScalar(.5 + Math.sin(t * 1.6 + .8) * .35); } }); });
       // 机箱水冷光呼吸
       S.anim.push(t => { cpuGlow.material.color.setHex(0x8C5CFF).multiplyScalar(.55 + Math.sin(t * 2.6) * .45); cpuGlow2.material.color.setHex(0x00E5FF).multiplyScalar(.55 + Math.sin(t * 2.6 + 2) * .45); });
       // 键盘 RGB 呼吸
       S.anim.push(t => { kbGlow.material.color.setHex(0xFF2D78).multiplyScalar(.5 + Math.sin(t * 3.0) * .5); });
+      // 六边形蜂窝灯板呼吸（暖黄脉动）
+      S.anim.push(t => { const p = .7 + Math.sin(t * 1.6) * .3; honeycomb.traverse(o => { if (o.isMesh && o.material && o.material.isMeshBasicMaterial && o.material.color) o.material.color.setHex(0xFFD84D).multiplyScalar(p); }); });
+      // "M"形霓虹灯呼吸
+      S.anim.push(t => { const p = .6 + Math.sin(t * 2.0 + .5) * .4; mNeon.traverse(o => { if (o.isMesh && o.material && o.material.isMeshBasicMaterial && o.material.color) o.material.color.setHex(0xFFD84D).multiplyScalar(p); }); });
     } },
 
   kitchen: { name: "厨房", loading: "正在烧水、摆盘子…", P: { floor: "#F4EEE6", floor2: "#CFE0CC", floorTiles: true, wall: "#FBF3E4", wall2: "#E9D8BC", trim: "#FFFDF9", island: "#F2E3C6", island2: "#D9C7A6", rug: "#F9C6CC", rug2: "#FFFDF9", rugAt: [1.6, 1.4], window: false, lights: false },
