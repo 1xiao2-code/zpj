@@ -1661,13 +1661,8 @@ async function boot3D() {
     });
     wrapper.position.set(AVP[0], AVP[1] - bb2.min.y, AVP[2]);
     root.add(wrapper);
-    // 播放走路/待机动画
+    // 取消骨骼动画，让人物静止站立（避免蒙皮动画导致姿态/尺寸异常）
     let mixer = null, animAction = null;
-    if (animations && animations.length) {
-      mixer = new T.AnimationMixer(model);
-      animAction = mixer.clipAction(animations[0]);
-      animAction.play();
-    }
     av.userData.isGLB = true;
     av.userData.wrapper = wrapper;
     av.userData.model = model;
