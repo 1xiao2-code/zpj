@@ -253,6 +253,13 @@ body.flat #gl,body.flat #labels{display:none}
 .gb-row input:focus,.gb-form textarea:focus{outline:none;border-color:var(--accent)}
 .gb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .gb-note{font-size:12px;color:var(--muted)}
+.gb-admin{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.gb-admin button{font-size:12.5px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;padding:2px 4px;opacity:.7;transition:opacity .2s}
+.gb-admin button:hover{opacity:1}
+.gb-admin span{font-size:12px;color:var(--accent);font-weight:600}
+.gb-del{margin-top:8px;font-size:12px;color:#fff;background:linear-gradient(135deg,#FF5A5A,#E2434F);border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-weight:600}
+.gb-del:hover{filter:brightness(1.08)}
+.gb-del:disabled{opacity:.5;cursor:default}
 
 /* works */
 .wk{--wfg:var(--ink);grid-column:span 3;display:flex;flex-direction:column;gap:14px;padding:14px 14px 20px;border-radius:24px;background:var(--wbg,#EDF1F8);color:var(--wfg);min-width:0;overflow:hidden;animation:hbin .55s cubic-bezier(.2,.9,.3,1) backwards;transition:transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s}
@@ -747,8 +754,9 @@ const RENDER = {
       <form class="gb-form" id="gb-form">
         <div class="gb-row"><input id="gb-name" maxlength="20" placeholder="你的昵称（可选）" autocomplete="off"></div>
         <textarea id="gb-text" maxlength="500" placeholder="${esc(d.placeholder || "写下你的留言…")}" rows="3"></textarea>
-        <div class="gb-bar"><span class="gb-note">每个人都能写，但评论发出后不能修改或删除。</span><button type="submit" class="btn main" id="gb-send">留言</button></div>
+        <div class="gb-bar"><span class="gb-note">每个人都能写，评论发出后不能修改。</span><button type="submit" class="btn main" id="gb-send">留言</button></div>
       </form>
+      <div class="gb-admin"><button type="button" id="gb-admin-toggle">管理评论</button><span id="gb-admin-hint" hidden>已进入管理模式，可删除评论</span></div>
     </div>`;
   },
   works(m) { const d = m.data || {};
@@ -799,10 +807,13 @@ const INIT = {
   journey(m, root) {
     const list = root.querySelector("#gb-list"), status = root.querySelector("#gb-status"), form = root.querySelector("#gb-form");
     const nameEl = root.querySelector("#gb-name"), textEl = root.querySelector("#gb-text"), sendBtn = root.querySelector("#gb-send");
+    const adminToggle = root.querySelector("#gb-admin-toggle"), adminHint = root.querySelector("#gb-admin-hint");
+    const ADMIN_KEY = "xiaoyu2026admin";
+    let isAdmin = false, adminKey = "";
     // 时间格式化
     const fmt = t => { if (!t) return ""; const d = new Date(t); if (isNaN(d)) return ""; const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
     // 渲染一条留言
-    const one = c => `<article class="gb-item"><div class="gb-av">${esc((c.owner_name || "匿名").charAt(0))}</div><div class="gb-body"><div class="gb-head"><b>${esc(c.owner_name || "匿名")}</b><time>${esc(fmt(c.created_at))}</time></div><p class="gb-text">${esc(c.content)}</p></div></article>`;
+    const one = c => `<article class="gb-item" data-id="${esc(c.id)}"><div class="gb-av">${esc((c.owner_name || "匿名").charAt(0))}</div><div class="gb-body"><div class="gb-head"><b>${esc(c.owner_name || "匿名")}</b><time>${esc(fmt(c.created_at))}</time></div><p class="gb-text">${esc(c.content)}</p>${isAdmin ? `<button type="button" class="gb-del" data-del="${esc(c.id)}">删除</button>` : ""}</div></article>`;
     // 加载留言
     const load = async () => {
       if (!cloud) { status.textContent = "留言功能暂不可用（云服务未连接）"; return; }
@@ -812,6 +823,16 @@ const INIT = {
       const rows = Array.isArray(data) ? data : [];
       status.textContent = rows.length ? `共 ${rows.length} 条留言` : "还没有留言，来做第一个留言的人吧 ✨";
       list.innerHTML = rows.map(one).join("");
+      // 绑定删除按钮
+      list.querySelectorAll(".gb-del").forEach(b => b.addEventListener("click", async () => {
+        if (!confirm("确定删除这条评论吗？删除后无法恢复。")) return;
+        const id = b.dataset.del;
+        b.disabled = true; b.textContent = "删除中…";
+        const { error } = await cloud.database.rpc("delete_comment", { comment_id: id, admin_key: adminKey });
+        b.disabled = false;
+        if (error) { alert("删除失败：" + (error.message || "管理密钥可能已变更")); return; }
+        await load();
+      }));
     };
     // 提交留言
     form.addEventListener("submit", async e => {
@@ -826,6 +847,18 @@ const INIT = {
       sendBtn.disabled = false; sendBtn.textContent = "留言";
       if (error) { status.textContent = "留言失败，请稍后再试"; return; }
       textEl.value = "";
+      await load();
+    });
+    // 管理评论入口
+    adminToggle.addEventListener("click", async () => {
+      if (isAdmin) { isAdmin = false; adminToggle.textContent = "管理评论"; adminHint.hidden = true; await load(); return; }
+      const key = prompt("请输入管理密钥（只有站长知道）：");
+      if (key == null) return;
+      if (key.trim() !== ADMIN_KEY) { alert("密钥错误"); return; }
+      adminKey = key.trim();
+      isAdmin = true;
+      adminToggle.textContent = "退出管理";
+      adminHint.hidden = false;
       await load();
     });
     load();
