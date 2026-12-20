@@ -1643,8 +1643,8 @@ async function boot3D() {
     const size = bb.getSize(new T.Vector3());
     // 用 max(min.x, max.y) 范围判断：蒙皮网格可能在 X/Y/Z 任一轴异常
     console.log("[avatar] 模型包围盒 size:", size.x.toFixed(3), size.y.toFixed(3), size.z.toFixed(3));
-    // Q 版小人目标高度 1.6（比程序化小人 2.6 略矮，更符合 Q 版比例）
-    const targetH = 1.6;
+    // 目标高度 2.6，对齐程序化小人（buildAvatar 头顶约 2.58 米），保持一致比例
+    const targetH = 2.6;
     const s = size.y > 0.001 ? (targetH / size.y) : 1;
     console.log("[avatar] 缩放系数:", s.toFixed(3), "（原始高", size.y.toFixed(3), "→ 目标", targetH, "）");
     wrapper.scale.setScalar(s);
