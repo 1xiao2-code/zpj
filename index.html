@@ -1296,14 +1296,16 @@ const SCENES = {
       const wallStrip = (len, axis, colorA, colorB) => {
         const seg = 12, g = grp();
         for (let i = 0; i < seg; i++) {
-          const s = glow(len / seg - .04, .05, .05, i % 3 === 0 ? colorA : i % 3 === 1 ? colorB : "#8C5CFF");
+          // x 轴：沿墙横贴（宽=len/seg，厚度.05朝z）；z 轴：沿墙竖贴（厚.05朝x，长=len/seg朝z）
+          const s = axis === "x" ? glow(len / seg - .04, .05, .05, i % 3 === 0 ? colorA : i % 3 === 1 ? colorB : "#8C5CFF")
+                                 : glow(.05, .05, len / seg - .04, i % 3 === 0 ? colorA : i % 3 === 1 ? colorB : "#8C5CFF");
           if (axis === "x") { at(s, -len / 2 + (i + .5) * len / seg, 0, 0); } else { at(s, 0, 0, -len / 2 + (i + .5) * len / seg); }
           g.add(s);
         }
         return g;
       };
       const backStrip = wallStrip(11.6, "x", "#FF2D78", "#00E5FF"); at(backStrip, 0, 5.9, -5.85); S.add(backStrip);
-      const leftStrip = wallStrip(11.6, "z", "#00E5FF", "#8C5CFF"); at(leftStrip, -5.85, 5.9, 0); S.add(leftStrip);
+      const leftStrip = wallStrip(11.6, "z", "#00E5FF", "#8C5CFF"); at(leftStrip, -5.9, 5.9, 0); S.add(leftStrip);
       // 地面霓虹地脚线（踢脚线洗墙光）
       const baseGlow = (x, z, w, axis) => { const g = grp(); const seg = 14; for (let i = 0; i < seg; i++) { const s = glow(w / seg - .03, .03, .03, i % 2 ? "#8C5CFF" : "#FF2D78"); if (axis === "x") at(s, x - w / 2 + (i + .5) * w / seg, .05, z); else at(s, x, .05, z - w / 2 + (i + .5) * w / seg); g.add(s); } S.add(g); };
       baseGlow(0, -5.9, 11.6, "x"); baseGlow(-5.9, 0, 11.6, "z");
