@@ -1287,7 +1287,7 @@ function at3(o, x, y, z) { o.position.set(x, y, z); return o; }
 
 /* ---------- 场景预设：每个场景 = 配色 + 物件；每个物件是一个“槽位”，可以挂一个模块 ---------- */
 const SCENES = {
-  studio: { name: "电竞房", loading: "正在点亮 RGB…", P: { floor: "#2A2433", floor2: "#211C2A", floorStyle: "plain", wall: "#1C1A22", wall2: "#232029", trim: "#2E2A36", island: "#242029", island2: "#191621", rug: "#14121B", rug2: "#241F30", lights: false, night: true, window: false },
+  studio: { name: "电竞房", loading: "正在点亮 RGB…", P: { floor: "#2A2433", floor2: "#211C2A", floorStyle: "plain", wall: "#1C1A22", wall2: "#232029", trim: "#2E2A36", island: "#242029", island2: "#191621", rug: "#241B3D", rug2: "#0F0A1E", rugAt: [0, 1.6], lights: false, night: true, window: false },
     build(K, S, slot) { const { at, grp } = K; const DY = 2.42;
       const RGB = ["#FF2D78", "#00E5FF", "#8C5CFF", "#39FF88"];
       // 发光材质工具：做一个自发光条（MeshBasicMaterial，不受光照影响，天然发亮）
@@ -1309,6 +1309,10 @@ const SCENES = {
       // 地面霓虹地脚线（踢脚线洗墙光）
       const baseGlow = (x, z, w, axis) => { const g = grp(); const seg = 14; for (let i = 0; i < seg; i++) { const s = axis === "x" ? glow(w / seg - .03, .03, .03, i % 2 ? "#8C5CFF" : "#FF2D78") : glow(.03, .03, w / seg - .03, i % 2 ? "#8C5CFF" : "#FF2D78"); if (axis === "x") at(s, x - w / 2 + (i + .5) * w / seg, .05, z); else at(s, x, .05, z - w / 2 + (i + .5) * w / seg); g.add(s); } S.add(g); };
       baseGlow(0, -5.9, 11.6, "x"); baseGlow(-5.93, 0, 11.6, "z");
+      // 深色地毯外圈霓虹描边（平贴地面的发光圆环，围住地毯，呼应赛博风格）
+      const rugRing = () => { const m = new K.T.MeshBasicMaterial({ color: "#8C5CFF" }); const o = new K.T.Mesh(new K.T.TorusGeometry(2.6, .05, 8, 64), m); o.rotation.x = -Math.PI / 2; return o; };
+      const rugRing1 = rugRing(); at(rugRing1, 0, .05, 1.6); S.add(rugRing1);
+      const rugRing2 = rugRing(); rugRing2.material = new K.T.MeshBasicMaterial({ color: "#00E5FF" }); rugRing2.scale.setScalar(.8); at(rugRing2, 0, .05, 1.6); S.add(rugRing2);
       // ==== 电竞桌（靠墙横向长桌，进深较浅）+ 双显示器 + 白色主机 ====
       // 桌面：宽 6.6、进深 1.8、靠后墙
       S.add(at(K.rbox(6.6, .18, 1.8, "#0D0B14", .04), 0, 2.32, -5.0));  // 桌面
