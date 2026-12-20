@@ -1307,8 +1307,8 @@ const SCENES = {
       const backStrip = wallStrip(11.6, "x", "#FF2D78", "#00E5FF"); at(backStrip, 0, 5.9, -5.85); S.add(backStrip);
       const leftStrip = wallStrip(11.6, "z", "#00E5FF", "#8C5CFF"); at(leftStrip, -5.9, 5.9, 0); S.add(leftStrip);
       // 地面霓虹地脚线（踢脚线洗墙光）
-      const baseGlow = (x, z, w, axis) => { const g = grp(); const seg = 14; for (let i = 0; i < seg; i++) { const s = glow(w / seg - .03, .03, .03, i % 2 ? "#8C5CFF" : "#FF2D78"); if (axis === "x") at(s, x - w / 2 + (i + .5) * w / seg, .05, z); else at(s, x, .05, z - w / 2 + (i + .5) * w / seg); g.add(s); } S.add(g); };
-      baseGlow(0, -5.9, 11.6, "x"); baseGlow(-5.9, 0, 11.6, "z");
+      const baseGlow = (x, z, w, axis) => { const g = grp(); const seg = 14; for (let i = 0; i < seg; i++) { const s = axis === "x" ? glow(w / seg - .03, .03, .03, i % 2 ? "#8C5CFF" : "#FF2D78") : glow(.03, .03, w / seg - .03, i % 2 ? "#8C5CFF" : "#FF2D78"); if (axis === "x") at(s, x - w / 2 + (i + .5) * w / seg, .05, z); else at(s, x, .05, z - w / 2 + (i + .5) * w / seg); g.add(s); } S.add(g); };
+      baseGlow(0, -5.9, 11.6, "x"); baseGlow(-5.93, 0, 11.6, "z");
       // ==== 电竞桌（靠墙横向长桌，进深较浅）+ 双显示器 + 白色主机 ====
       // 桌面：宽 6.6、进深 1.8、靠后墙
       S.add(at(K.rbox(6.6, .18, 1.8, "#0D0B14", .04), 0, 2.32, -5.0));  // 桌面
